@@ -1,0 +1,1050 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{enumitem}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={M\'ezard--Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs},pdfauthor={Dave Goel}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\Gsim}{G_{\mathrm{simple}}}
+\newcommand{\MaxCut}{\mathrm{MaxCut}}
+\newcommand{\MaxBis}{\mathrm{MaxBis}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Law}{\mathrm{Law}}
+\newcommand{\ImSet}{\mathrm{Im}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bm}{\mathbf{m}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\bc}{\mathbf{c}}
+
+\title[M\'ezard--Parisi Formula on Random Regular Graphs]{M\'ezard--Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs}
+
+\author[Dave Goel]{Dave Goel\\[6pt]\normalfont\footnotesize\NoCaseChange{First version: December 14, 2026. This version: December 15, 2026.}}
+
+\subjclass[2020]{Primary 82B44, 60K35, 05C80; Secondary 82D30, 60C05.}
+\keywords{M\'ezard--Parisi formula, random regular graphs, diluted spin glasses, antiferromagnetic Potts model, Max-Cut, maximum independent set, configuration model, replica symmetry breaking.}
+
+\begin{document}
+
+\begin{abstract}
+We prove the M\'ezard--Parisi (2001) hierarchical cavity formula on random $d$-regular graphs, $p$-uniform $d$-regular hypergraphs, and finite-mean configuration models across all temperatures and all degrees $d \ge 3$. For any Panchenko--Talagrand Ising interaction with finite first moments (such as Rademacher $\pm J$ or Gaussian couplings) and any antiferromagnetic $q$-state Potts model of arity $p \ge 2$, the quenched limiting pressure on both the configuration model and the uniform simple hypergraph $\Gsim(N, d; p)$ matches the finite-depth M\'ezard--Parisi infimum. For the zero-field Rademacher spin glass on $\Gsim(N, d)$, this limit also matches Concetti's per-spin normalized full-RSB BSDE functional. Taking the zero-temperature limit gives exact fixed-$d$ variational formulas for Max-Cut, Max-Bisection, Max-$q$-Cut, spin-glass ground-state energies, and the maximum independent set ratio $\alpha^*(d)$, settling the tightness of the Lelarge--Oulamara full-RSB bound. Because fixed-degree graphs do not have Poisson deletion invariance, we replace it with a macroscopic cavity reservoir of fixed size, a maximal-placement coupling, and a permutation Doob-martingale variance bound.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and Motivation}\label{subsec:motivation}
+
+For twenty-five years, M\'ezard and Parisi's~\cite{MP01} hierarchical cavity variational principle for sparse spin glasses on fixed-degree random $d$-regular graphs $\Gsim(N, d)$---the finite-connectivity counterpart to Parisi's formula for the dense Sherrington--Kirkpatrick model, highlighted by M\'ezard and Montanari~\cite[\S22.2]{MM09} and Talagrand~\cite[Ch.~6]{Tal11} as a central challenge linking statistical physics, probability theory, and random combinatorial optimization---has remained open. M\'ezard and Parisi~\cite{MP01} wrote out the one-step ansatz explicitly on random $d$-regular graphs and sketched the higher replica-symmetry-breaking steps. Soon after, Guerra's interpolation was adapted to diluted graphs. Franz and Leone~\cite{FL03} obtained replica-symmetric and one-step upper bounds. Panchenko and Talagrand~\cite{PT04} proved arbitrary finite-depth upper bounds for Poisson-diluted even-arity Ising models, and Contucci, Dommers, Giardin\`a, and Starr~\cite{CDGS13} proved the same for antiferromagnetic $q$-state Potts models on Erd\H{o}s--R\'enyi graphs. For non-Poissonian ensembles with fixed degree sequences, Franz, Leone, and Toninelli~\cite{FLT03}, Salez~\cite{Sal16}, Lelarge and Oulamara~\cite{LO18}, and Concetti~\cite{Con18,Con25} established combinatorial interpolation, existence of thermodynamic limits, finite-depth upper bounds, and the full-RSB backward stochastic differential equation (BSDE) functional. Under a positivity assumption, Coja-Oghlan and Perkins~\cite{COP19} also proved a Bethe-state decomposition and an invariant-kernel variational formula on random regular factor graphs. Yet the full M\'ezard--Parisi formula on fixed-degree graphs stayed open.
+
+The missing half was the matching lower bound. On Poisson-diluted graphs and uniform hypergraphs, that lower bound was proved for even-arity Ising models~\cite{OAI26,Pan26a,Pan26b} and then for finite-alphabet antiferromagnetic Potts models on Poisson uniform hypergraphs~\cite{Pan26c}. Every step of those proofs leans on Poisson deletion invariance. Removing a vertex or adding a Poisson number of independent interactions leaves the law of the remaining Poisson graph unchanged, so the Aizenman--Sims--Starr cavity increment is exact. Fixed-degree random $d$-regular graphs have no such symmetry. Deleting a vertex or finitely many edges creates $O(1)$ unmatched half-edges that do not mix with the degree-$d$ bulk, so Poissonization fails. As a result, four problems on fixed-degree random graphs remained open: the 2001 M\'ezard--Parisi formula itself, equality with Concetti's per-spin normalized full-RSB BSDE functional~\cite{Con18,Con25}, the antiferromagnetic $q$-Potts M\'ezard--Parisi formula on $\Gsim(N, d)$, and exact fixed-$d$ variational constants for Max-Cut~\cite{BGT13,DMS17} and maximum independent sets~\cite{BGT13,DSS16,LO18}. Prior work had settled limit existence~\cite{BGT13}, large-$d$ Max-Cut asymptotics~\cite{DMS17}, and the 1RSB independence ratio $\alpha^*(d)$ for sufficiently large $d \ge d_0$~\cite{DSS16}.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_landscape.pdf}
+\caption{\textbf{The M\'ezard--Parisi (2001) variational formula across sparse random graph ensembles.}
+\textbf{(a)}~Previously known: while Poisson-diluted Ising and antiferromagnetic Potts models were settled using Poisson deletion invariance~\cite{CDGS13,OAI26,Pan26a,Pan26b,Pan26c,PT04}, all five fixed-degree and prescribed-degree tracks remained open (hatched gray), with only upper bounds~\cite{Con18,Con25,FL03,FLT03,LO18,Sal16} or large-$d$ asymptotics~\cite{DMS17,DSS16} available.
+\textbf{(b)}~This paper: the fixed-size macroscopic cavity-reservoir construction closes every fixed-degree and finite-mean prescribed-degree ensemble simultaneously (bold green; Theorems~\ref{thm:regular-ising}--\ref{thm:general-nu}), including exact Concetti full-RSB BSDE equality and exact fixed-$d$ Max-Cut, Max-Bisection, Max-$q$-Cut, and maximum independent set limits.}
+\label{fig:landscape}
+\end{figure}
+
+In this paper we resolve all four problems at once (Figure~\ref{fig:landscape} and Table~\ref{tab:overview}). Taking inspiration from the cavity perspective of~\cite{COP19} (which deletes a large but bounded $\mathrm{Poisson}(\omega)$ number of vertices and edges in its Section~6, while its Section~5.2 uses an interpolation slack of order $\varepsilon n$), we build a fixed-size macroscopic $\varepsilon N$ deleted-half-edge cavity-reservoir construction directly on configuration models. Pairing this reservoir with an exact maximal-placement coupling and cavity-array tree perturbations eliminates any need for Poisson deletion invariance.
+
+\begin{table}[!tbp]
+\centering
+\caption{Overview of prior results and the unconditional fixed-degree and general-degree variational theorems proved in this paper.}
+\label{tab:overview}
+{\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} @{}}
+\toprule
+\textbf{Ensemble \& Model} & \textbf{Prior Status} & \textbf{This Paper (Unconditional)} \\
+\midrule
+$d$-regular Ising spin glass ($\Gsim(N, d; p)$, $d \ge 3$, even $p \ge 2$) &
+Upper bound~\cite{Con18,Con25,FL03,LO18}; Poisson-only proof~\cite{OAI26,Pan26a,Pan26b} &
+\textbf{Thm.~\ref{thm:regular-ising}:} Exact M\'ezard--Parisi limit $\inf_{r \ge 0}\Phi_r^{(d)}$ on $\CM$ and $\Gsim$; exact equality with Concetti's $\cP^{\mathrm{norm}}$ \\
+\addlinespace[3pt]
+Max-Cut, Max-Bisection, Max-$q$-Cut on $\Gsim(N, d; p)$ ($d \ge 3$) &
+Limit existence~\cite{BGT13}; large-$d$ asymptotics~\cite{DMS17}; bisection parity~\cite{AL26} &
+\textbf{Thm.~\ref{thm:zero-temp}(i)--(ii):} Exact fixed-$d$ variational infima~\eqref{eq:maxcut}--\eqref{eq:maxqcut} for every $d \ge 3$, $q \ge 2$, $p \ge 2$ \\
+\addlinespace[3pt]
+Maximum independent set $\alpha^*(d)$ on $\Gsim(N, d; p)$ ($d \ge 3$) &
+Exact 1RSB only for large $d \ge d_0$~\cite{DSS16}; upper bound~\cite{LO18} &
+\textbf{Thm.~\ref{thm:zero-temp}(iii):} Exact fixed-$d$ formula~\eqref{eq:mis} for every $d \ge 3$; settles tightness of~\cite[Thm.~3]{LO18} \\
+\addlinespace[3pt]
+Antiferromagnetic $q$-Potts on $\Gsim(N, d; p)$ ($q \ge 2$, any $p \ge 2$) &
+Upper bound~\cite{LO18}; Poisson-only proof~\cite{Pan26c} &
+\textbf{Thm.~\ref{thm:regular-potts}:} Exact M\'ezard--Parisi limit $\inf_{r \ge 0}\Phi_r^{(d)}$ for all $d \ge 3$, $q \ge 2$, even or odd $p \ge 2$ \\
+\addlinespace[3pt]
+General finite-mean $\CM(N, \bd; p)$ ($\bar{d} \in (0, \infty)$, $\bd \to \nu$) &
+Upper bound~\cite{FLT03,LO18,Sal16} &
+\textbf{Thm.~\ref{thm:general-nu}:} Exact limit $\inf_{r \ge 0}\Phi_r^{(\nu)}$ under uniform integrability (and on $\Gsim$ under~\cite{BG16,Jan09}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Models, Ensembles, and the M\'ezard--Parisi Functional}\label{subsec:models}
+
+Let $[q] := \{1, \dots, q\}$ be a finite spin alphabet with $q \ge 2$ (identifying $[2]$ with $\{-1, 1\}$ in the Ising setting), and write
+\[
+  \Delta_q := \left\{\bx = (x_1, \dots, x_q) \in [0, 1]^q : \sum_{a=1}^q x_a = 1\right\}
+\]
+for the simplex of probability distributions on $[q]$. Fix an integer hyperedge arity $p \ge 2$, a random interaction function $\theta \colon [q]^p \to \R$ with amplitude $B(\theta) := \max_{s \in [q]^p} |\theta(s)|$, and a random single-site external field $h \colon [q] \to \R$ with $|h|_\infty := \max_{a \in [q]} |h(a)|$. Throughout the paper we assume only the first-moment integrability condition
+\begin{equation}\label{eq:L1-cond}
+  \E B(\theta) + \E|h|_\infty < \infty.
+\end{equation}
+We work with two standard interaction classes:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Even-arity Panchenko--Talagrand Ising class ($q = 2$, $p \ge 2$ even).} There exist real random variables $a > 0$ and $b$, together with i.i.d.\ copies $f_1, \dots, f_p \colon \{-1, 1\} \to \R$ of a random function $f$, with $b$ independent of $(f_1, \dots, f_p)$, such that for every $s = (s_1, \dots, s_p) \in \{-1, 1\}^p$,
+\begin{equation}\label{eq:pt-factor}
+  e^{\theta(s_1, \dots, s_p)} = a\!\left(1 + b \prod_{\ell=1}^p f_\ell(s_\ell)\right), \qquad \left|b \prod_{\ell=1}^p f_\ell(s_\ell)\right| < 1 \quad \text{a.s.},
+\end{equation}
+and
+\begin{equation}\label{eq:pt-moments}
+  \E\bigl[(-b)^n\bigr] \ge 0 \qquad \text{for every integer } n \ge 1.
+\end{equation}
+No separate integrability assumption on $\log a$ is needed, and $a$ may depend arbitrarily on $b$ and $(f_\ell)$. This family encompasses the symmetric Ising spin glass $\theta(s) = \beta J s_1 \cdots s_p$ for any symmetric $L^1$ coupling $J$ (such as Rademacher $\pm 1$ or Gaussian), the antiferromagnetic Ising model $\theta(s) = -\beta s_1 \cdots s_p$ ($\beta \ge 0$), and the penalized independent-set (soft hard-core) interaction $e^{\theta(s_1, s_2)} = 1 - (1 - e^{-A})\frac{1+s_1}{2}\frac{1+s_2}{2}$ ($A \ge 0$). Moreover, whenever $f \ge 0$ almost surely (as in the hypergraph hard-core model), the convexity argument in the upper bound works for arbitrary integer arity $p \ge 2$ (even or odd), with the moment condition~\eqref{eq:pt-moments} still imposed.
+
+\item \emph{Antiferromagnetic $q$-Potts hypergraph class ($q \ge 2$, arbitrary integer $p \ge 2$, even or odd).} Given a nonnegative random (or deterministic) inverse temperature $\beta \ge 0$ with $\E\beta < \infty$,
+\begin{equation}\label{eq:potts}
+  \theta(s_1, \dots, s_p) = -\beta\,\ind_{s_1 = \cdots = s_p},
+\end{equation}
+which, upon writing $t_\beta := 1 - e^{-\beta} \in [0, 1)$, takes the form
+\begin{equation}\label{eq:potts-exp}
+  e^{\theta(s_1, \dots, s_p)} = 1 - t_\beta \sum_{c=1}^q \prod_{\ell=1}^p \ind_{s_\ell = c}.
+\end{equation}
+\end{enumerate}
+
+Given a deterministic degree sequence $\bd = (d_1, \dots, d_N) \in \Z_{\ge 0}^N$ whose total degree $D_N := \sum_{i=1}^N d_i$ is divisible by $p$, set $M_N := D_N / p$ and let $\cH_{\bd} := \bigsqcup_{i=1}^N \{(i, 1), \dots, (i, d_i)\}$ denote the set of $D_N$ labeled half-edges with host-vertex projection $u(i, a) = i$. The $p$-uniform configuration model $\CM(N, \bd; p)$ draws a uniformly random bijection $\pi \colon \{1, \dots, D_N\} \to \cH_{\bd}$ and groups its image into $M_N$ ordered $p$-hyperedges $e_j(\pi) = (\pi(p(j-1)+1), \dots, \pi(pj))$ for $1 \le j \le M_N$. Equipping these hyperedges and vertices with independent copies $(\theta_j)_{j=1}^{M_N}$ of $\theta$ and $(h_i)_{i=1}^N$ of $h$, mutually independent of $\pi$, defines the Hamiltonian, partition function, and quenched pressure
+\begin{align*}
+  -H_N(\sigma) &:= \sum_{j=1}^{M_N} \theta_j\bigl(\sigma_{u(\pi(p(j-1)+1))}, \dots, \sigma_{u(\pi(pj))}\bigr) + \sum_{i=1}^N h_i(\sigma_i), \\
+  Z_N\bigl(\CM(N, \bd; p)\bigr) &:= \sum_{\sigma \in [q]^N} e^{-H_N(\sigma)}, \qquad
+  F_N\bigl(\CM(N, \bd; p)\bigr) := \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, \bd; p)\bigr).
+\end{align*}
+In the regular case $\bd = (d, \dots, d)$ with $p \mid dN$, we write $\CM(N, d; p)$ (and simply $\CM(N, d)$ when $p = 2$). Conditioning $\CM(N, \bd; p)$ on the simplicity event $\cS_N$---that every hyperedge contains $p$ pairwise distinct vertices and no two hyperedges share the same vertex set---produces the exact uniform distribution $\Gsim(N, \bd; p)$ on simple $p$-uniform hypergraphs with degree sequence $\bd$, written $\Gsim(N, d; p)$ in the $d$-regular case and $\Gsim(N, d)$ when $p = 2$.
+
+To write the finite-depth M\'ezard--Parisi functional uniformly across all $q \ge 2$ and $p \ge 2$, introduce for $\bx_1, \dots, \bx_p \in \Delta_q$ and $a \in [q]$ the edge Boltzmann average and cavity log-factor
+\begin{align}
+  C_\theta(\bx_1, \dots, \bx_p) &:= \sum_{s_1, \dots, s_p \in [q]} e^{\theta(s_1, \dots, s_p)} \prod_{\ell=1}^p x_{\ell, s_\ell}, \label{eq:C-theta} \\
+  U_\theta(\bx_1, \dots, \bx_{p-1}; a) &:= \log \sum_{s_1, \dots, s_{p-1} \in [q]} e^{\theta(s_1, \dots, s_{p-1}, a)} \prod_{\ell=1}^{p-1} x_{\ell, s_\ell}. \label{eq:U-theta}
+\end{align}
+Let $\cM_1(\Delta_q) := \cP(\Delta_q)$ and recursively $\cM_{j+1}(\Delta_q) := \cP(\cM_j(\Delta_q))$, equipped with the topology of weak convergence and its Borel $\sigma$-algebra. For a hierarchy depth $r \ge 1$, parameters $\bm = (m_1, \dots, m_r)$ satisfying $0 < m_1 < \cdots < m_r < 1$, and a trial law $\zeta \in \cM_{r+1}(\Delta_q)$, generate independently for each message label $\omega$ a random hierarchy
+\begin{equation}\label{eq:hierarchy}
+  \eta_0^\omega \sim \zeta, \qquad \eta_{a+1}^\omega \mid \eta_a^\omega \sim \eta_a^\omega \quad (0 \le a \le r-2), \qquad \bx^\omega \mid \eta_{r-1}^\omega \sim \eta_{r-1}^\omega,
+\end{equation}
+independent of the physical disorder. (Equivalently, $\zeta$ is encoded by a measurable map $\varphi_0 \colon [0, 1]^{r+1} \to \Delta_q$ evaluated along the root-to-leaf paths of a normalized Ruelle probability cascade $(V_\alpha)_{\alpha \in \N^r}$ with parameters $(m_1, \dots, m_r)$; see Section~\ref{subsec:rpc-reg}.) For each integer degree $k \ge 0$, draw independent copies $h, \theta_1, \dots, \theta_k, \theta$ and disjoint independent message labels $(\bx^{(j,\ell)})_{1 \le j \le k,\, 1 \le \ell \le p-1}$ and $(\hat{\bx}^{(\ell)})_{1 \le \ell \le p}$, and put
+\begin{equation}\label{eq:Vs-Ve}
+  V_s^{(k)} := \sum_{a \in [q]} \exp\!\left(h(a) + \sum_{j=1}^k U_{\theta_j}\bigl(\bx^{(j,1)}, \dots, \bx^{(j,p-1)}; a\bigr)\right), \qquad V_e := C_\theta\bigl(\hat{\bx}^{(1)}, \dots, \hat{\bx}^{(p)}\bigr).
+\end{equation}
+Writing $\cF_a$ ($0 \le a < r$) for the $\sigma$-algebra generated by the physical disorder and all variables $\eta_j^\omega$ with $0 \le j \le a$, define the backward power-mean recursion $T_r V := V$ and $T_a V := (\E[(T_{a+1} V)^{m_{a+1}} \mid \cF_a])^{1/m_{a+1}}$ for $a = r-1, \dots, 0$, and set
+\begin{equation}\label{eq:Phi-site-edge}
+  \Phi_{\mathrm{site}}(k; r, \zeta, \bm) := \E\log T_0\bigl(V_s^{(k)}\bigr), \qquad \Phi_{\mathrm{edge}}(r, \zeta, \bm) := \E\log T_0(V_e).
+\end{equation}
+(At $r = 0$, the messages are simply i.i.d.\ draws from $\zeta \in \cP(\Delta_q)$ and $T_0$ is omitted.) For any probability distribution $\nu$ on $\Z_{\ge 0}$ with finite positive mean $\bar{d} := \sum_{k=0}^\infty k \nu(k) \in (0, \infty)$, the M\'ezard--Parisi trial functional and its depth-$r$ infimum are
+\begin{equation}\label{eq:mp-func}
+\begin{aligned}
+  \cB_r^{(\nu)}(\zeta, \bm) &:= \sum_{k=0}^\infty \nu(k)\,\Phi_{\mathrm{site}}(k; r, \zeta, \bm) - \frac{\bar{d}(p-1)}{p}\,\Phi_{\mathrm{edge}}(r, \zeta, \bm), \\
+  \Phi_r^{(\nu)} &:= \inf_{\zeta \in \cM_{r+1}(\Delta_q),\, \bm} \cB_r^{(\nu)}(\zeta, \bm).
+\end{aligned}
+\end{equation}
+For $\nu = \delta_d$, we shorten these to $\cB_r^{(d)}(\zeta, \bm)$ and $\Phi_r^{(d)}$. In the Ising setting $q = 2$, pulling out a factor of $2$ in $V_s^{(k)} = 2 \cdot \frac{1}{2}\sum_{\varepsilon = \pm 1} \exp(\cdots)$ separates $\log 2$, matching~\cite{OAI26,PT04}.
+
+\subsection{Main Theorems}\label{subsec:main-theorems}
+
+\begin{theorem}[M\'ezard--Parisi formula for random $d$-regular spin glasses and Concetti's full-RSB equality]\label{thm:regular-ising}
+Fix an integer degree $d \ge 3$ (even or odd) and an even integer arity $p \ge 2$ (or any integer $p \ge 2$ when $f_\ell \ge 0$ a.s.). Let $(\theta, h)$ lie in the Panchenko--Talagrand Ising class~\eqref{eq:pt-factor}--\eqref{eq:pt-moments} with $\E B(\theta) + \E|h|_\infty < \infty$. Along admissible sizes $N$ with $p \mid dN$, the thermodynamic limit exists on both $\CM(N, d; p)$ and the uniform simple $p$-uniform $d$-regular hypergraph $\Gsim(N, d; p)$ in expectation, in $L^1$, and in probability, and equals the finite-depth M\'ezard--Parisi infimum:
+\begin{equation}\label{eq:thm1-mp}
+  \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, d; p)\bigr)
+  = \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\E\log Z_N\bigl(\Gsim(N, d; p)\bigr)
+  = \inf_{r \ge 0} \Phi_r^{(d)}.
+\end{equation}
+Moreover, for the zero-field Rademacher Ising spin glass ($p = 2$, $h \equiv 0$, $J_e \in \{-1, 1\}$ i.i.d.\ uniform, $\beta > 0$) on $\Gsim(N, d)$, the limiting pressure $F$ coincides exactly with the per-spin normalized full-RSB BSDE functional $\cP^{\mathrm{norm}}(m, \mu) := \frac{1}{2}\cP(m, \mu)$ of Concetti~\cite[eqs.~(1.19), (1.22), Theorems~1.4--1.5]{Con25} (matching the one-vertex minus $(d/2)$-edge coefficients of~\cite[eq.~(4)]{Con18}):
+\begin{equation}\label{eq:thm1-concetti}
+  F = \inf_{\substack{m \in \cB_1([-1, 1]) \\ \mu \in \mathrm{Pr}([0, 1])}} \cP^{\mathrm{norm}}(m, \mu) = \inf_{r \ge 0} \Phi_r^{(d)}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact fixed-$d$ variational formulas for Max-Cut, Max-Bisection, Max-$q$-Cut, maximum independent sets, and spin-glass ground-state energies]\label{thm:zero-temp}
+For every fixed integer $d \ge 3$, on uniform simple random $d$-regular graphs $\Gsim(N, d)$ (and uniform simple $p$-uniform $d$-regular hypergraphs $\Gsim(N, d; p)$ along $p \mid dN$), the following limits exist in $L^1$ and in probability and are given by exact variational infima:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{(Max-Cut and Max-Bisection.)} Writing $\Phi_{r, 2}^{(d, \mathrm{AF})}(\beta)$ for the depth-$r$ infimum~\eqref{eq:mp-func} of the antiferromagnetic $2$-Potts interaction $\theta(s_1, s_2) = -\beta\,\ind_{s_1 = s_2}$ ($h \equiv 0$),
+\begin{equation}\label{eq:maxcut}
+  \lim_{\substack{N \to \infty \\ 2 \mid dN}} \frac{1}{N}\,\MaxCut\bigl(\Gsim(N, d)\bigr)
+  = \lim_{\substack{N \to \infty \\ 2 \mid N}} \frac{1}{N}\,\MaxBis\bigl(\Gsim(N, d)\bigr)
+  = \inf_{\beta > 0,\, r \ge 0} \left(\frac{d}{2} + \frac{\Phi_{r, 2}^{(d, \mathrm{AF})}(\beta)}{\beta}\right).
+\end{equation}
+\item \emph{(Max-$q$-Cut on graphs and $p$-uniform hypergraphs.)} For every $q \ge 2$ and every integer $p \ge 2$ (even or odd), writing $\mathrm{Max}\,q\text{-}\mathrm{Cut}(G) := \max_{\sigma \in [q]^N} \sum_{e \in E(G)} (1 - \ind_{\sigma_{e(1)} = \cdots = \sigma_{e(p)}})$ and $\Phi_{r, q}^{(d, p, \mathrm{AF})}(\beta)$ for the depth-$r$ infimum~\eqref{eq:mp-func} of $\theta(s) = -\beta\,\ind_{s_1 = \cdots = s_p}$ ($h \equiv 0$),
+\begin{equation}\label{eq:maxqcut}
+  \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\mathrm{Max}\,q\text{-}\mathrm{Cut}\bigl(\Gsim(N, d; p)\bigr)
+  = \inf_{\beta > 0,\, r \ge 0} \left(\frac{d}{p} + \frac{\Phi_{r, q}^{(d, p, \mathrm{AF})}(\beta)}{\beta}\right).
+\end{equation}
+\item \emph{(Maximum independent set ratio $\alpha^*(d)$.)} For every fixed $d \ge 3$ and every integer $p \ge 2$ (even or odd), let $\alpha(G)$ denote the maximum cardinality of an independent set in $G$ (a vertex subset containing no full hyperedge), and let $\Phi_r^{(d, p, \mathrm{IS})}(\beta)$ be the depth-$r$ infimum~\eqref{eq:mp-func} for the penalized independent-set interaction $e^{\theta_\beta(s)} = 1 - (1 - e^{-2\beta})\prod_{\ell=1}^p \frac{1+s_\ell}{2}$ with external field $h_\beta(s) = \beta \frac{1+s}{2}$. Then
+\begin{equation}\label{eq:mis}
+  \alpha^*(d, p) := \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\alpha\bigl(\Gsim(N, d; p)\bigr)
+  = \inf_{\beta > 0,\, r \ge 0} \frac{\Phi_r^{(d, p, \mathrm{IS})}(\beta)}{\beta}.
+\end{equation}
+In particular, setting $p = 2$ determines the exact independence ratio $\alpha^*(d)$ of $\Gsim(N, d)$ for every fixed $d \ge 3$ and establishes tightness of the Lelarge--Oulamara full-RSB variational upper bound~\cite{LO18}.
+\item \emph{(Spin-glass ground-state energy.)} For every symmetric real random coupling $J$ with $\E|J| < \infty$ (in particular Rademacher $\pm 1$ or Gaussian) and every even $p \ge 2$, writing $\Phi_r^{(d)}(\beta; J)$ for the depth-$r$ infimum of $\theta_\beta(s) = \beta J s_1 \cdots s_p$ ($h \equiv 0$),
+\begin{equation}\label{eq:ground-state}
+  \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\max_{\sigma \in \{-1, 1\}^N} \sum_{e \in E(\Gsim(N, d; p))} J_e \prod_{\ell=1}^p \sigma_{e(\ell)}
+  = \inf_{\beta > 0,\, r \ge 0} \frac{\Phi_r^{(d)}(\beta; J)}{\beta}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[M\'ezard--Parisi formula for antiferromagnetic $q$-Potts models on random regular graphs and hypergraphs]\label{thm:regular-potts}
+For every alphabet size $q \ge 2$, every integer arity $p \ge 2$ (even or odd), every fixed degree $d \ge 3$, every nonnegative random inverse temperature $\beta \ge 0$ with $\E\beta < \infty$, and every random external field $h \colon [q] \to \R$ with $\E|h|_\infty < \infty$, the limiting pressure of the antiferromagnetic $q$-Potts model~\eqref{eq:potts} exists on both $\CM(N, d; p)$ and $\Gsim(N, d; p)$---in expectation, in $L^1$, and in probability---and equals the finite-depth M\'ezard--Parisi infimum:
+\begin{equation}\label{eq:thm3-potts}
+  \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, d; p)\bigr)
+  = \lim_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\E\log Z_N\bigl(\Gsim(N, d; p)\bigr)
+  = \inf_{r \ge 0} \Phi_r^{(d)}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[General prescribed finite-mean degree distributions]\label{thm:general-nu}
+Let $\nu$ be any probability distribution on $\Z_{\ge 0}$ with finite positive mean $\bar{d} = \sum_{k=0}^\infty k \nu(k) \in (0, \infty)$, and let $(\bd^{(N)})$ be any sequence of admissible degree vectors ($p \mid \sum_{i=1}^N d_i^{(N)}$) whose empirical degree distributions $\hat{\nu}_N := N^{-1}\sum_{i=1}^N \delta_{d_i^{(N)}}$ converge to $\nu$ in Wasserstein-$1$ distance, $W_1(\hat{\nu}_N, \nu) \to 0$ (equivalently, $\sum_{k=0}^\infty k |\hat{\nu}_N(k) - \nu(k)| \to 0$). For every interaction $(\theta, h)$ satisfying~\eqref{eq:L1-cond} in either the Panchenko--Talagrand Ising class (even $p \ge 2$, or arbitrary $p \ge 2$ when $f \ge 0$ a.s.) or the antiferromagnetic $q$-Potts class ($q \ge 2$, arbitrary $p \ge 2$),
+\begin{equation}\label{eq:thm4-nu}
+  \lim_{N \to \infty} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, \bd^{(N)}; p)\bigr) = \inf_{r \ge 0} \Phi_r^{(\nu)}.
+\end{equation}
+Moreover, whenever $\sup_N N^{-1}\allowbreak\sum_{i=1}^N (d_i^{(N)})^2 < \infty$ for graphs ($p = 2$), or whenever both $\sup_N N^{-1}\allowbreak\sum_{i=1}^N (d_i^{(N)})^2 < \infty$ and $\max_i d_i^{(N)} = o(N^{1/3})$ for hypergraphs ($p \ge 3$), the identical limit holds in expectation, in $L^1$, and in probability on the uniform simple random graph or hypergraph $\Gsim(N, \bd^{(N)}; p)$.
+\end{theorem}
+
+\begin{remark}[Degree range]\label{rem:deg-range}
+Theorems~\ref{thm:regular-ising} and~\ref{thm:regular-potts} state $d \ge 3$ to highlight the nontrivial connected regular regime. However, the proofs in Sections~\ref{sec:upper}--\ref{sec:contiguity} (and Theorem~\ref{thm:general-nu} at $\nu = \delta_d$) yield the exact same variational equalities on both $\CM(N, d; p)$ and $\Gsim(N, d; p)$ when $d = 2$ as well. Likewise, the matching lower bound in Theorems~\ref{thm:lower-regular} and~\ref{thm:lower-general} holds for any bounded permutation-invariant interaction $\theta$ without requiring factorization or positivity.
+\end{remark}
+
+\subsection{Outline of the Paper}\label{subsec:outline}
+
+Section~\ref{sec:upper} gives the upper bound for both interaction classes and arbitrary finite-mean degree distributions. The proof pairs biased-random-walk interpolation on partial hyperedge-and-site matchings (following Salez~\cite{Sal16} and Lelarge--Oulamara~\cite{LO18}) with a bounded $L^1$ regularization of the disorder.
+
+Section~\ref{sec:reservoir} defines the deleted-hyperedge cavity reservoir $G(N, m)$. We identify its conditional law after site insertion, build a maximal-placement coupling, derive the fixed-cavity increment identity, and select low-increment sizes along dyadic blocks in each admissible residue class modulo $p$.
+
+Section~\ref{sec:lower} sets up bounded auxiliary tree perturbations for finite alphabets $q \ge 2$ on the cavity half-edge array $(\tau_k)_{k=1}^m$. A permutation Doob martingale on $S_{dN}$ gives an $O(N)$ variance bound. From this we deduce concentration of all spin-labeled cavity multioverlaps and complete the lower bound on $\CM(N, d; p)$.
+
+Section~\ref{sec:general-nu} proves $W_1$-Lipschitz continuity for both the configuration-model pressure and the M\'ezard--Parisi functional. Macro-block rational approximation extends the lower bound to general finite-mean degree laws $\nu$, and clamping removes boundedness and symmetry under~\eqref{eq:L1-cond}. Section~\ref{sec:contiguity} proves sub-Gaussian edge-switch concentration and transfers all limits to uniform simple graphs and hypergraphs. Section~\ref{sec:zero-temp} derives the zero-temperature limits of Theorem~\ref{thm:zero-temp}, including the penalized-Hamiltonian identity for $\alpha^*(d, p)$. Section~\ref{sec:discussion} collects three open questions, and Appendix~\ref{app:concetti} proves equality with Concetti's full-RSB BSDE functional~\eqref{eq:thm1-concetti} by It\^o's formula.
+
+\section{Combinatorial Interpolation Upper Bound on Configuration Models}\label{sec:upper}
+
+\subsection{Ruelle Cascade Representation and Structure-Preserving Regularization}\label{subsec:rpc-reg}
+
+Fix $q \ge 2$, $p \ge 2$, a depth $r \ge 1$, weights $0 < m_1 < \cdots < m_r < 1$, and a measurable map $\varphi_0 \colon [0, 1]^{r+1} \to \Delta_q$. Let $\cA_r = \bigcup_{j=0}^r \N^j$ be the rooted tree of depth $r$ with root $\ast$ and leaves $\N^r$. For each leaf $\alpha \in \N^r$, write $\mathrm{path}(\alpha) = (\ast, \alpha_1, (\alpha_1, \alpha_2), \dots, \alpha)$ for its path from the root. Let $(V_\alpha)_{\alpha \in \N^r}$ be the normalized Ruelle probability cascade (RPC) with parameters $(m_1, \dots, m_r)$~\cite[Section~5]{PT04}. For every message label $\omega$, draw an independent array $(Z_\gamma^\omega)_{\gamma \in \cA_r}$ of i.i.d.\ $\mathrm{Unif}[0, 1]$ variables, independent of $(V_\alpha)$ and the physical disorder. The root variable $Z_\ast^\omega$ encodes $\eta_0^\omega \sim \zeta$, and we set $\bx_\alpha^\omega := \varphi_0((Z_\gamma^\omega)_{\gamma \in \mathrm{path}(\alpha)}) \in \Delta_q$.
+
+By standard Borel coding, pushing $(Z_\gamma^\omega)$ down $\cA_r$ represents every law $\zeta \in \cM_{r+1}(\Delta_q)$. A depth-$r'$ trial with $0 \le r' < r$ embeds at depth $r$ by letting $\varphi_0$ depend only on its first $r' + 1$ coordinates. Hence $\Phi_r^{(\nu)}$ is non-increasing in $r$, and any $r = 0$ law $\zeta \in \cP(\Delta_q)$ embeds at $r = 1$ via $\varphi_0(z_0, z_1) = \tilde{\varphi}_0(z_0)$. Fix the physical disorder first, so every Boltzmann factor is positive and bounded. Applying~\cite[Proposition~2]{PT04} together with~\eqref{eq:L1-cond} yields
+\begin{align}
+  \Phi_{\mathrm{site}}(k; r, \zeta, \bm) &= \E\log \sum_{\alpha \in \N^r} V_\alpha \sum_{a \in [q]} \exp\!\left(h(a) + \sum_{j=1}^k U_{\theta_j}\bigl(\bx_\alpha^{(j, 1)}, \dots, \bx_\alpha^{(j, p-1)}; a\bigr)\right), \label{eq:rpc-site} \\
+  \Phi_{\mathrm{edge}}(r, \zeta, \bm) &= \E\log \sum_{\alpha \in \N^r} V_\alpha\, C_\theta\bigl(\hat{\bx}_\alpha^{(1)}, \dots, \hat{\bx}_\alpha^{(p)}\bigr). \label{eq:rpc-edge}
+\end{align}
+Uniformly over all $r, \zeta, \bm$, we have $|\Phi_{\mathrm{site}}(k) - \log q| \le k\,\E B(\theta) + \E|h|_\infty$ and $|\Phi_{\mathrm{edge}}| \le \E B(\theta)$.
+
+Direct truncation of $\theta$ can break the factorization~\eqref{eq:pt-factor} or couple $b$ with $(f_\ell)$. We instead regularize the disorder while keeping the product structure intact.
+
+\begin{lemma}[Structure-preserving bounded regularization]\label{lem:reg}
+In the Panchenko--Talagrand Ising class~\eqref{eq:pt-factor}--\eqref{eq:pt-moments} with $\E B(\theta) + \E|h|_\infty < \infty$, write $u(s) := b\prod_{\ell=1}^p f_\ell(s_\ell)$ and fix $s_0 := (1, \dots, 1)$. For each $\lambda \in (0, 1)$ and $M > 0$, define
+\begin{equation}\label{eq:reg-def}
+  a_{\lambda, M} := \frac{\exp\bigl(\theta(s_0)\,\ind_{|\theta(s_0)| \le M}\bigr)}{1 + \lambda u(s_0)} > 0, \qquad
+  \theta_{\lambda, M}(s) := \theta(s_0)\,\ind_{|\theta(s_0)| \le M} + \log\frac{1 + \lambda u(s)}{1 + \lambda u(s_0)},
+\end{equation}
+and $h_M(s) := h(s)\,\ind_{|h|_\infty \le M}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\theta_{\lambda, M}$ stays in the Panchenko--Talagrand class, since $e^{\theta_{\lambda, M}(s)} = a_{\lambda, M}(1 + \lambda b \prod_{\ell=1}^p f_\ell(s_\ell))$ (and $f_\ell \ge 0$ stays nonnegative when $f \ge 0$). Also $B(\theta_{\lambda, M}) \le M + \log\frac{1+\lambda}{1-\lambda}$ and $|h_M|_\infty \le M$ a.s.
+\item Pointwise, $B(\theta_{\lambda, M} - \theta) \le 3 B(\theta)$ and $|h_M - h|_\infty \le |h|_\infty$. Hence $\E B(\theta_{\lambda, M} - \theta) + \E|h_M - h|_\infty \to 0$ as $\lambda \uparrow 1$ and $M \to \infty$.
+\end{enumerate}
+For the antiferromagnetic $q$-Potts class~\eqref{eq:potts} with $\E\beta + \E|h|_\infty < \infty$, let $\beta_M := \min(\beta, M)$ and $h_M(s) := h(s)\,\ind_{|h|_\infty \le M}$. This keeps~\eqref{eq:potts}, enforces $B(\theta_M) \le M$ and $|h_M|_\infty \le M$, and gives $\E B(\theta_M - \theta) + \E|h_M - h|_\infty \to 0$ as $M \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Scaling $b$ by $\lambda \in (0, 1)$ keeps $\lambda b$ independent of $(f_1, \dots, f_p)$. It also preserves $\E[(-\lambda b)^n] = \lambda^n \E[(-b)^n] \ge 0$ for every $n \ge 1$. Since $|u(s)| < 1$ a.s., we have $1 - \lambda < 1 + \lambda u(s) < 1 + \lambda$ a.s. Thus $a_{\lambda, M} > 0$ does not depend on $s$, and $|\theta_{\lambda, M}(s)| \le M + \log\frac{1+\lambda}{1-\lambda}$ a.s. This proves~(i).
+
+For~(ii), use $\theta(s) - \theta(s_0) = \log\frac{1 + u(s)}{1 + u(s_0)}$ to rewrite the difference as
+\[
+  \theta_{\lambda, M}(s) - \theta(s) = -\theta(s_0)\,\ind_{|\theta(s_0)| > M} + \bigl(g_\lambda(u(s)) - g_\lambda(u(s_0))\bigr), \qquad g_\lambda(t) := \log\frac{1 + \lambda t}{1 + t}.
+\]
+On $(-1, 1)$, the derivative $g'_\lambda(t) = \frac{\lambda - 1}{(1+\lambda t)(1+t)}$ is strictly negative. Whenever $u(s) \ge u(s_0)$, we therefore have $g_\lambda(u(s_0)) \ge g_\lambda(u(s))$ and $\log\frac{1+\lambda u(s_0)}{1+\lambda u(s)} \le 0$, which yields
+\[
+  0 \le g_\lambda(u(s_0)) - g_\lambda(u(s)) = \log\frac{1 + \lambda u(s_0)}{1 + \lambda u(s)} + \log\frac{1 + u(s)}{1 + u(s_0)} \le \theta(s) - \theta(s_0) \le 2 B(\theta).
+\]
+By symmetry, if $u(s) \le u(s_0)$, then $0 \le g_\lambda(u(s)) - g_\lambda(u(s_0)) \le \theta(s_0) - \theta(s) \le 2 B(\theta)$. Combining both cases gives $B(\theta_{\lambda, M} - \theta) \le B(\theta)\ind_{|\theta(s_0)| > M} + 2 B(\theta) \le 3 B(\theta) \in L^1$. Because $\max_s |\theta_{\lambda, M}(s) - \theta(s)| \to 0$ almost surely as $\lambda \uparrow 1$ and $M \to \infty$, dominated convergence yields $\E B(\theta_{\lambda, M} - \theta) \to 0$. The external-field and Potts assertions follow directly from dominated convergence as well.
+\end{proof}
+
+\subsection{Partial Hyperedge-and-Site Matchings and Biased-Random-Walk Interpolation}\label{subsec:brw-interp}
+
+Fix a deterministic degree sequence $\bd = (d_1, \dots, d_N) \in \Z_{\ge 0}^N$ with $D_N := \sum_{i=1}^N d_i = p M_N$ and $\bar{d}_N := D_N / N$. Assume initially that $B(\theta) \le B$ and $|h|_\infty \le B$ almost surely, and that $|b \prod_{\ell=1}^p f_\ell| \le \lambda < 1$ almost surely in the Ising class (justified by Lemma~\ref{lem:reg}). Fix a finite-depth trial $(r, \zeta, \bm)$ coded by $\varphi_0 \colon [0, 1]^{r+1} \to \Delta_q$ together with RPC weights $(V_\alpha)_{\alpha \in \N^r}$.
+
+Following Salez~\cite{Sal16} and Lelarge--Oulamara~\cite{LO18}, for integers $E, S \ge 0$ satisfying $pE + S \le D_N$, let $\cM(\bd, E, S)$ be the family of injective maps $\pi$ sending $pE$ labeled hyperedge sockets $\{(e, \ell) : 1 \le e \le E,\, 1 \le \ell \le p\}$ and $S$ labeled site sockets $\{1, \dots, S\}$ into $\cH_{\bd}$, and denote by $U(\pi) \subset \cH_{\bd}$ the set of $R := D_N - pE - S$ unmatched half-edges. For each $\pi \in \cM(\bd, E, S)$, independent disorder copies $(\theta_e)_{e=1}^E$, $(\tilde{\theta}_j)_{j=1}^S$, $(h_i)_{i=1}^N$, and independent hierarchical arrays $(\bx_\alpha^{(j, \ell)})_{1 \le j \le S,\, 1 \le \ell \le p-1}$, set
+\begin{align*}
+  Z(\pi) &:= \sum_{\alpha \in \N^r} V_\alpha \sum_{\sigma \in [q]^N} \exp\!\Biggl(\sum_{e=1}^E \theta_e\bigl(\sigma_{u(\pi(e, 1))}, \dots, \sigma_{u(\pi(e, p))}\bigr) \\
+  &\qquad\qquad\qquad + \sum_{j=1}^S U_{\tilde{\theta}_j}\bigl(\bx_\alpha^{(j, 1)}, \dots, \bx_\alpha^{(j, p-1)}; \sigma_{u(\pi(j))}\bigr) + \sum_{i=1}^N h_i(\sigma_i)\Biggr), \\
+  F(E, S) &:= \E_{\pi \sim \mathrm{Unif}(\cM(\bd, E, S)),\,\mathrm{disorder},\,\mathrm{RPC}}\bigl[\log Z(\pi)\bigr].
+\end{align*}
+Here $\langle \cdot \rangle_\pi$ is the Gibbs average on $[q]^N \times \N^r$ associated with $Z(\pi)$. At $(M_N, 0)$, the cascade weights sum to $1$ and drop out, so $F(M_N, 0) = \E\log Z_N(\CM(N, \bd; p))$. At $(0, D_N)$, the sites factorize given $\alpha$. Since the hierarchical arrays are independent across vertices, \cite[Proposition~2]{PT04} yields $F(0, D_N) = \sum_{i=1}^N \Phi_{\mathrm{site}}(d_i; r, \zeta, \bm)$.
+
+\begin{lemma}[Exact single-step pairing identities and Lipschitz control]\label{lem:single-step}
+Let $E, S \ge 0$ satisfy $R := D_N - pE - S \ge p$, and draw $\pi \sim \mathrm{Unif}(\cM(\bd, E, S))$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Appending a uniform without-replacement $p$-tuple $(w_1, \dots, w_p)$ from $U(\pi)$ as hyperedge $E + 1$ gives the uniform law on $\cM(\bd, E+1, S)$. Appending a uniform half-edge $w_1 \in U(\pi)$ as site socket $S + 1$ gives the uniform law on $\cM(\bd, E, S+1)$.
+\item Let $\theta, \tilde{\theta}$ be fresh disorder copies and $(\bx_\alpha^{(\ell)})_{\ell=1}^{p-1}$ be fresh independent arrays. Then
+\begin{align*}
+  F(E+1, S) - F(E, S) &= \E\log\left\langle e^{\theta(\sigma_{u(w_1)}, \dots, \sigma_{u(w_p)})} \right\rangle_\pi, \\
+  F(E, S+1) - F(E, S) &= \E\log\left\langle e^{U_{\tilde{\theta}}(\bx_\alpha^{(1)}, \dots, \bx_\alpha^{(p-1)}; \sigma_{u(w_1)})} \right\rangle_\pi.
+\end{align*}
+\item Any two admissible pairs $(E, S)$ and $(E', S')$ satisfy $|F(E, S) - F(E', S')| \le B(|E - E'| + |S - S'|)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every partial matching $\pi \in \cM(\bd, E, S)$ extends in $R(R-1)\cdots(R-p+1)$ ways to $\cM(\bd, E+1, S)$ and in $R$ ways to $\cM(\bd, E, S+1)$. Conversely, each extended matching restricts uniquely back to $\pi$, which gives~(i). Writing the ratio $Z(\pi')/Z(\pi)$ inside the logarithm gives~(ii). Each added or removed factor lies between $e^{-B}$ and $e^B$, so~(iii) follows immediately.
+\end{proof}
+
+\begin{lemma}[One-step replica convexity inequality]\label{lem:one-step-conv}
+Assume $\theta$ belongs either to the Panchenko--Talagrand Ising class (even $p \ge 2$, or arbitrary $p \ge 2$ with $f \ge 0$ a.s.) under the bounded regularization of Lemma~\ref{lem:reg}, or to the arbitrary-arity ($p \ge 2$) antiferromagnetic $q$-Potts class~\eqref{eq:potts}, with $B(\theta) \le B$ a.s. Then for every $E, S \ge 0$ with $R := D_N - pE - S \ge p$,
+\begin{equation}\label{eq:one-step}
+  \frac{1}{p}\bigl(F(E+1, S) - F(E, S)\bigr) - \bigl(F(E, S+1) - F(E, S)\bigr) + \frac{p-1}{p}\,\Phi_{\mathrm{edge}}(r, \zeta, \bm) \le \frac{B(p-1)}{R}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replacing the without-replacement $p$-tuple $(w_1, \dots, w_p)$ drawn from $U(\pi)$ by i.i.d.\ uniform draws $(\tilde{w}_1, \dots, \tilde{w}_p)$ from $U(\pi)$ incurs total variation distance at most $\binom{p}{2}/R = p(p-1)/(2R)$. Because $|\log\langle e^{\theta}\rangle_\pi| \le B$, this replacement changes $\frac{1}{p}(F(E+1, S) - F(E, S))$ by at most $B(p-1)/R$.
+
+It therefore suffices to verify that, for i.i.d.\ uniform draws $(\tilde{w}_1, \dots, \tilde{w}_p)$ from $U(\pi)$,
+\[
+  \Delta_{\mathrm{step}} := \frac{1}{p}\,\E\log\left\langle e^{\theta(\sigma_{u(\tilde{w}_1)}, \dots, \sigma_{u(\tilde{w}_p)})}\right\rangle_\pi - \E\log\left\langle e^{U_{\tilde{\theta}}(\bx_\alpha^{(1)}, \dots, \bx_\alpha^{(p-1)}; \sigma_{u(\tilde{w}_1)})}\right\rangle_\pi + \frac{p-1}{p}\,\Phi_{\mathrm{edge}} \le 0.
+\]
+Write $Z_\alpha(\pi)$ for the spin sum at cascade index $\alpha$ inside $Z(\pi)$ (with corresponding hierarchical leaf variable $Z_{\mathrm{leaf}}(\pi)$ prior to cascade averaging), and put $C_\alpha := C_{\hat{\theta}}(\hat{\bx}_\alpha^{(1)}, \dots, \hat{\bx}_\alpha^{(p)})$ using fresh independent disorder $\hat{\theta}$ and fresh independent hierarchical arrays $(\hat{\bx}_\alpha^{(\ell)})_{\ell=1}^p$. Conditioning on the physical data first (so $Z_\alpha(\pi)$ and $C_\alpha$ are positive, uniformly bounded, and built on disjoint independent hierarchical coordinate arrays), two applications of~\cite[Proposition~2]{PT04} (just as in~\cite[Theorem~4]{PT04} and~\cite[eq.~(58)]{LO18}) give
+\begin{align*}
+  \E\log\langle C_\alpha \rangle_\pi
+  &= \E\log\sum_{\alpha \in \N^r} V_\alpha Z_\alpha(\pi) C_\alpha - \E\log\sum_{\alpha \in \N^r} V_\alpha Z_\alpha(\pi) \\
+  &= \E\log T_0\bigl(Z_{\mathrm{leaf}}(\pi) C\bigr) - \E\log T_0\bigl(Z_{\mathrm{leaf}}(\pi)\bigr)
+  = \E\log T_0(C) = \Phi_{\mathrm{edge}},
+\end{align*}
+using the conditional product factorization of $T_a$ across independent coordinate arrays at each level $a = r-1, \dots, 0$. All three pieces of $\Delta_{\mathrm{step}}$ now stand inside the same Gibbs expectation $\langle \cdot \rangle_\pi$.
+
+In the Panchenko--Talagrand Ising class, $\log a$ cancels since $\frac{1}{p} - 1 + \frac{p-1}{p} = 0$. If $b = 0$ a.s.\ or $\max_s |f(s)| = 0$ a.s., then $\theta$ is constant in the spins and $\Delta_{\mathrm{step}} = 0$. Otherwise, $b$ is independent of $(f_\ell)$ and $|b\prod_{\ell=1}^p f_\ell| \le \lambda < 1$ a.s. Fixing positive lower-tail thresholds on the remaining factors shows that both $b$ and $\max_s |f(s)|$ are essentially bounded (as in~\cite[Section~2]{OAI26}). Expand $\log(1 + z) = -\sum_{n=1}^\infty (-z)^n / n$, which converges uniformly on $|z| \le \lambda < 1$. Draw $n$ independent replicas $(\sigma^{(1)}, \alpha^{(1)}), \dots, (\sigma^{(n)}, \alpha^{(n)})$ from $\langle \cdot \rangle_\pi$. Then
+\[
+  \Delta_{\mathrm{step}} = -\sum_{n=1}^\infty \frac{\E[(-b)^n]}{n\,p}\,\E\left\langle X_n^p - p\,X_n Y_n^{p-1} + (p-1)\,Y_n^p \right\rangle_\pi^{\otimes n},
+\]
+where
+\[
+  X_n := \frac{1}{R}\sum_{w \in U(\pi)} \E_f\!\left[\prod_{\ell=1}^n f\bigl(\sigma_{u(w)}^{(\ell)}\bigr)\right], \qquad
+  Y_n := \E_{f, \bx}\!\left[\prod_{\ell=1}^n \sum_{s \in \{-1, 1\}} f(s)\,x_{\alpha^{(\ell)}, s}\right].
+\]
+When $p$ is even, the map $t \mapsto t^p$ is convex on all of $\R$. When $f \ge 0$ a.s., both $X_n$ and $Y_n$ are nonnegative, and $t \mapsto t^p$ is convex on $[0, \infty)$ for every integer $p \ge 2$. Either way, $X_n^p - p X_n Y_n^{p-1} + (p-1) Y_n^p \ge 0$. Since $\E[(-b)^n] \ge 0$, we conclude that $\Delta_{\mathrm{step}} \le 0$.
+
+For the antiferromagnetic $q$-Potts class~\eqref{eq:potts}--\eqref{eq:potts-exp}, expand $\log(1 - t_\beta z) = -\sum_{n=1}^\infty \frac{t_\beta^n}{n} z^n$ ($t_\beta \le 1 - e^{-B} < 1$) to get
+\[
+  \Delta_{\mathrm{step}} = -\sum_{n=1}^\infty \frac{\E[t_\beta^n]}{n\,p} \sum_{\bc \in [q]^n} \E\left\langle R_{\bc}^p - p\,R_{\bc} M_{\bc}^{p-1} + (p-1)\,M_{\bc}^p \right\rangle_\pi^{\otimes n},
+\]
+with $R_{\bc} := R^{-1}\sum_{w \in U(\pi)} \prod_{\ell=1}^n \ind_{\sigma_{u(w)}^{(\ell)} = c_\ell} \ge 0$ and $M_{\bc} := \E_{\bx}[\prod_{\ell=1}^n x_{\alpha^{(\ell)}, c_\ell}] \ge 0$. Since $t \mapsto t^p$ is convex on $[0, \infty)$ for every integer $p \ge 2$, each summand is nonnegative and $\Delta_{\mathrm{step}} \le 0$.
+\end{proof}
+
+\begin{theorem}[Finite-size and asymptotic combinatorial interpolation upper bound]\label{thm:upper}
+Let $(\theta, h)$ belong to either admissible interaction class under~\eqref{eq:L1-cond}.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Suppose $B(\theta) \le B$ and $|h|_\infty \le B$ a.s.\ (under the regularization of Lemma~\ref{lem:reg} in the Ising class). Then for every admissible degree sequence $\bd \in \Z_{\ge 0}^N$ with $D_N = p M_N$ large enough that $L := \lfloor D_N^{2/3} \rfloor$ satisfies $p \le L/2$ and $L \le D_N / 2$, and for every trial $(r, \zeta, \bm)$,
+\begin{equation}\label{eq:upper-finite}
+  \frac{1}{N}\E\log Z_N\bigl(\CM(N, \bd; p)\bigr)
+  \le \frac{1}{N}\sum_{i=1}^N \Phi_{\mathrm{site}}(d_i; r, \zeta, \bm)
+  - \frac{\bar{d}_N(p-1)}{p}\,\Phi_{\mathrm{edge}}(r, \zeta, \bm)
+  + C(p, B)\,\bar{d}_N\, D_N^{-1/3}.
+\end{equation}
+\item For any distribution $\nu$ on $\Z_{\ge 0}$ with finite positive mean and any admissible sequence $(\bd^{(N)})$ with $W_1(\hat{\nu}_N, \nu) \to 0$, condition~\eqref{eq:L1-cond} alone implies
+\begin{equation}\label{eq:upper-asymp}
+  \limsup_{N \to \infty} \frac{1}{N}\E\log Z_N\bigl(\CM(N, \bd^{(N)}; p)\bigr) \le \inf_{r \ge 0} \Phi_r^{(\nu)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), consider the Markov chain $(E_t, S_t)_{t \ge 0}$ starting from $(E_0, S_0) := (0, D_N - L)$ with unmatched half-edge count $R_t := D_N - pE_t - S_t$ (so $R_0 = L$). At steps $t = 0, \dots, T - 1$ ($T := D_N - L$), draw $\xi_{t+1} \sim \mathrm{Bern}(1/p)$ independently, let $\cG_t := \sigma(\xi_1, \dots, \xi_t)$ denote its natural filtration, and update $S_{t+1} := S_t - 1$, $E_{t+1} := E_t + \xi_{t+1}$. Stop at $\tau := \min\{T, \tau_{\mathrm{low}}\}$, where $\tau_{\mathrm{low}} := \inf\{t \ge 0 : R_t < L/2\}$. For $t < \tau$, putting $S'_t := S_t - 1$ gives $R_t + 1 \ge L/2 + 1 > p$. Lemma~\ref{lem:one-step-conv} then yields
+\begin{align*}
+  \E\bigl[F(E_{t+1}, S_{t+1}) - F(E_t, S_t) \mid \cG_t\bigr]
+  &= \frac{1}{p}\bigl(F(E_t+1, S'_t) - F(E_t, S'_t)\bigr) - \bigl(F(E_t, S'_t+1) - F(E_t, S'_t)\bigr) \\
+  &\le -\frac{p-1}{p}\,\Phi_{\mathrm{edge}} + \frac{2B(p-1)}{L}.
+\end{align*}
+Summing over $t = 0, \dots, \tau - 1$ and taking expectations gives
+\[
+  \E[F(E_\tau, S_\tau)] - F(0, D_N - L) \le -\frac{p-1}{p}\,\E[\tau]\,\Phi_{\mathrm{edge}} + \frac{2B(p-1)T}{L}.
+\]
+The increments $\Delta R_t = 1 - p\xi_{t+1}$ are i.i.d.\ with mean zero and range $p$ in $[1-p, 1]$. Doob's maximal inequality applied to the exponential submartingales $e^{\pm \lambda(R_t - L)}$ gives
+\[
+  \Prob(\tau < T) \le \Prob\Bigl(\max_{0 \le t \le T} |R_t - L| \ge L/2\Bigr) \le 2\exp\!\left(-\frac{L^2}{2p^2 T}\right) \le 2\exp(-c_p D_N^{1/3}).
+\]
+When $\tau = T$, we have $S_T = 0$, $M_N - E_T = R_T / p$, and $\E[R_T \ind_{\tau=T}] \le L + p\sqrt{T}$. When $\tau < T$, $|M_N - E_\tau| + S_\tau \le 2D_N$. By Lemma~\ref{lem:single-step}(iii), $|\E[F(E_\tau, S_\tau)] - F(M_N, 0)| \le C_1(p, B) D_N^{2/3}$, $|F(0, D_N - L) - F(0, D_N)| \le B D_N^{2/3}$, and $T - \E[\tau] \le 2 D_N e^{-c_p D_N^{1/3}}$. Plugging in $F(M_N, 0)$ and $F(0, D_N)$ and dividing by $N$ gives~\eqref{eq:upper-finite}.
+
+For~(ii), fix $(r, \zeta, \bm)$ (embedding $r = 0$ at depth $1$) and replace $(\theta, h)$ by $(\theta_{\lambda, M}, h_M)$ from Lemma~\ref{lem:reg}. That changes $N^{-1}\E\log Z_N$ by at most $(\bar{d}_N / p)\E B(\theta_{\lambda, M} - \theta) + \E|h_M - h|_\infty$, and changes $\cB_r^{(\nu)}$ by at most $2\bar{d}\,\E B(\theta_{\lambda, M} - \theta) + \E|h_M - h|_\infty$. Since $|\Phi_{\mathrm{site}}(k) - \log q| \le k B + B$ grows linearly in $k$, $W_1(\hat{\nu}_N, \nu) \to 0$ implies $\bar{d}_N \to \bar{d}$ and $\sum_k \hat{\nu}_N(k)\Phi_{\mathrm{site}}(k) \to \sum_k \nu(k)\Phi_{\mathrm{site}}(k)$. Applying~\eqref{eq:upper-finite} to $(\theta_{\lambda, M}, h_M)$, sending $N \to \infty$, and then taking $\lambda \uparrow 1$ and $M \to \infty$ via Lemma~\ref{lem:reg}(ii) gives~\eqref{eq:upper-asymp}.
+\end{proof}
+
+\section{Macroscopic Cavity Reservoirs and Fixed-Cavity Increments}\label{sec:reservoir}
+
+Throughout Sections~\ref{sec:reservoir} and~\ref{sec:lower}, we work with an arbitrary finite spin alphabet $[q] = \{1, \dots, q\}$ ($q \ge 2$) and an arbitrary integer hyperedge arity $p \ge 2$ (even or odd). Assume initially that the physical disorder is uniformly bounded,
+\begin{equation}\label{eq:bdd-disorder}
+  B(\theta) \le B, \qquad |h|_\infty \le H \qquad \text{almost surely},
+\end{equation}
+and that the law of $\theta \colon [q]^p \to \R$ is invariant under permutations of its $p$ coordinates. Neither factorization nor positivity of $\theta$ enters anywhere in Sections~\ref{sec:reservoir}--\ref{sec:general-nu}; boundedness and permutation invariance are removed in Section~\ref{subsec:unbounded}.
+
+\subsection{Deleted-Hyperedge Reservoirs and Finite-Alphabet Cavity Perturbations}\label{subsec:cavity-pert}
+
+Fix an integer degree $d \ge 2$ and let $p_0 := p / \gcd(p, d)$, so that $p \mid dN$ holds if and only if $p_0 \mid N$. For admissible $N \in p_0 \N$ and any nonnegative integer $m$ divisible by $p$ with $m \le dN$, construct the deleted-hyperedge cavity reservoir $G(N, m)$ from a uniform bijection $\pi \colon \{1, \dots, dN\} \to H_N = [N] \times [d]$ by keeping only the first $E_{N, m} := (dN - m)/p$ hyperedges $e_1(\pi), \dots, e_{E_{N, m}}(\pi)$ and designating the remaining $m$ half-edges
+\[
+  C := (c_1, \dots, c_m), \qquad c_k := \pi(dN - m + k) \quad (1 \le k \le m),
+\]
+as the labeled cavity set. Write $u_k := u(c_k) \in [N]$ for the host vertex of cavity slot $k$. Every spin configuration $\sigma \in [q]^N$ induces the \emph{cavity spin array} $\tau(\sigma) \in [q]^m$ given by $\tau_k(\sigma) := \sigma_{u_k}$ ($1 \le k \le m$). Distinct cavity slots $k \neq k'$ are permitted to share the same host vertex $u_k = u_{k'}$; all perturbations and tree-calculus identities operate directly on the labeled array $(\tau_k)_{k=1}^m$ without needing distinct host vertices. The unperturbed reservoir Hamiltonian and expected log partition function are
+\begin{align*}
+  -H_{N, m}(\sigma) &:= \sum_{j=1}^{E_{N, m}} \theta_j\bigl(\sigma_{u(\pi(p(j-1)+1))}, \dots, \sigma_{u(\pi(pj))}\bigr) + \sum_{i=1}^N h_i(\sigma_i), \\
+  F(N, m) &:= \E\log \sum_{\sigma \in [q]^N} e^{-H_{N, m}(\sigma)}.
+\end{align*}
+Deleting $m/p$ hyperedges shifts $\log Z$ by at most $(m/p)B$, which gives
+\begin{equation}\label{eq:del-shift}
+  \bigl|F(N, m) - F(N, 0)\bigr| \le \frac{m}{p} B.
+\end{equation}
+
+Fix an integer depth $L \ge 2$, and set $r := L - 1$, $m_a := a/L$ ($0 \le a \le L$, including the terminal Gibbs exponent $m_L = 1$), and $\delta := 1/L$. Let $\cT_q$ be the countable collection of finite-alphabet perturbation types $\iota \in \N$: each type $\iota$ prescribes a finite integer $n \ge 0$ of labeled Rademacher coordinates with assigned depths in $\{1, \dots, L-1\}$, rational mark functions $g_1, \dots, g_q, g_0 \colon \{-1, 1\}^n \to \Q \cap [-1, 1]$, an anchor function $F_0 \in \{1\} \cup \{\ind_{\cdot = c} : c \in [q]\}$, an integer $j_{\mathrm{probe}} \ge 4$ with $t_\iota := j_{\mathrm{probe}}^{-1}$, and a parameter interval $I_\iota := [j_{\mathrm{probe}}^{-j_{\mathrm{probe}}}, 2 j_{\mathrm{probe}}^{-j_{\mathrm{probe}}}]$ for $u_\iota \in I_\iota$. Fix positive weights $(c_\iota)_{\iota \ge 1}$ summing to $1$, and put $\Prob_{\mathrm{par}} := \bigotimes_{\iota \ge 1} \mathrm{Unif}(I_\iota)$.
+
+Given a deterministic perturbation intensity $\Lambda > 0$ and a reservoir $G(N, m)$ with cavity set $C = \{1, \dots, m\}$, sample independent counts $n_\iota \sim \mathrm{Poisson}(c_\iota \Lambda)$ ($\iota \ge 1$), independent uniform cavity slot indices $k_{\iota, q'} \in \{1, \dots, m\}$ ($1 \le q' \le n_\iota$), and independent auxiliary depth-assigned Rademacher mark processes $(g_{\iota, q', 1}, \dots, g_{\iota, q', q}, g_{0, \iota, q'})$ with product priors. Multiply $e^{-H_{N, m}(\sigma)}$ by the perturbation weight
+\begin{equation}\label{eq:pert-weight}
+  \Psi_{C, \Lambda, u}(\sigma) := \prod_{\iota \ge 1} \prod_{q'=1}^{n_\iota} \psi_{\iota, q'}\bigl(\tau_{k_{\iota, q'}}(\sigma)\bigr), \qquad
+  \psi_{\iota, q'}(\tau) := 1 + t_\iota \sum_{c=1}^q g_{\iota, q', c}\,\ind_{\tau = c} + u_\iota g_{0, \iota, q'} F_{0, \iota, q'}(\tau).
+\end{equation}
+Because $\sum_{c=1}^q \ind_{\tau = c} = 1$, $|g_{\iota, q', c}| \le 1$, $|g_{0, \iota, q'}| \le 1$, $t_\iota \le 1/4$, and $u_\iota \le 2 \cdot 4^{-4} < 1/4$, each factor satisfies
+\begin{equation}\label{eq:pert-bounds}
+  \frac{1}{2} < \psi_{\iota, q'}(\tau) < \frac{3}{2} \qquad \text{for every } \tau \in [q],
+\end{equation}
+uniformly in $q$. Apply the depth-$L$ backward power-mean recursion with exponents $m_1, \dots, m_{L-1}$ to the leaf partition function $Z_{N, m}^{\mathrm{pert}} := \sum_{\sigma \in [q]^N} e^{-H_{N, m}(\sigma)} \Psi_{C, \Lambda, u}(\sigma)$, integrating the Rademacher mark processes over depths $1, \dots, L-1$ with the physical graph, disorder, counts $n_\iota$, and slots $k_{\iota, q'}$ held fixed at the quenched root. This gives the random root logarithm $X_0^{L, u}(G(N, m); \Lambda)$ and its expectation $P_{N, m}^{L, u}(\Lambda) := \E X_0^{L, u}(G(N, m); \Lambda)$. By~\eqref{eq:pert-bounds} and monotonicity of power means,
+\begin{equation}\label{eq:pert-shift}
+  \bigl|P_{N, m}^{L, u}(\Lambda) - F(N, m)\bigr| \le (\log 2)\, \Lambda.
+\end{equation}
+
+\subsection{Exact Cavity Operations, Maximal-Placement Coupling, and Reservoir Increment}\label{subsec:cavity-ops}
+
+Set $\Delta_0 := p d (p - 1)$. Given $m' \ge p$ divisible by $p$, let $m := m' + \Delta_0 \le dN$ and split $C = C' \sqcup C_{\mathrm{act}}$ into the retained cavity block $C' := \{1, \dots, m'\}$ and the active insertion block $C_{\mathrm{act}} := \{m'+1, \dots, m\}$ of size $\Delta_0$. From the same reservoir $G(N, m)$ we define two operations (Figure~\ref{fig:cavity-construction}(a)):
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Operation~1 (Hyperedge closure).} Group the $\Delta_0 = pd(p-1)$ active half-edges $c_{m'+1}, \dots, c_m$ sequentially into $d(p-1)$ new $p$-hyperedges with independent copies $\theta_1^{\mathrm{new}}, \dots, \theta_{d(p-1)}^{\mathrm{new}}$ of $\theta$. The result has $(dN - m)/p + d(p-1) = (dN - m')/p$ hyperedges, cavity set $C'$, and exact law $G(N, m')$.
+\item \emph{Operation~2 (Site insertion).} Add $p$ new vertices $N+1, \dots, N+p$, each with $d$ half-edges and independent external fields $h_1^{\mathrm{new}}, \dots, h_p^{\mathrm{new}} \sim h$. Pair each of the $pd$ new half-edges $(N+a, \ell')$ ($1 \le a \le p$, $1 \le \ell' \le d$) with a disjoint $(p-1)$-tuple from $C_{\mathrm{act}}$ to form $pd$ new $p$-hyperedges carrying independent copies $\theta_{a, \ell'}^{\mathrm{new}} \sim \theta$. The resulting hypergraph on $[N+p]$ has $(d(N+p) - m')/p$ hyperedges and cavity set $C'$.
+\end{enumerate}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_cavity_construction.pdf}
+\caption{\textbf{Macroscopic cavity-reservoir construction and decay of finite-size errors.}
+\textbf{(a)}~From a shared deleted-hyperedge reservoir $G(N, m)$ with $m = m' + \Delta_0$ ($m' \asymp \varepsilon N$, $\Delta_0 = pd(p-1)$), Operation~1 closes $C_{\mathrm{act}}$ into $d(p-1)$ hyperedges to give $G(N, m')$, whereas Operation~2 adds $p$ vertices to give $G(N+p, m') \mid \cE_0$. Maximal-placement coupling drops the conditioning $\cE_0$ at cost $O(\varepsilon + N^{-1} + \Lambda/m')$.
+\textbf{(b)}~Log-log decay of the four error terms in Lemmas~\ref{lem:coupling}--\ref{lem:increment} and~\ref{lem:var-bound} for $m' \asymp \varepsilon N$ and $\Lambda = N^{3/4}$ ($d = 3, p = 2, \varepsilon = 0.05$): all finite-size errors vanish polynomially as $N \to \infty$, before sending $L \to \infty$ and $\varepsilon \downarrow 0$.}
+\label{fig:cavity-construction}
+\end{figure}
+
+On $G(N+p, m')$ defined via a uniform bijection $\Pi \colon \{1, \dots, d(N+p)\} \to H_{N+p}$, let $\cE_0$ be the event that none of the $pd$ half-edges of $\{N+1, \dots, N+p\}$ lands in the $m'$ cavity slots $C'$ and no two of them fall into the same hyperedge.
+
+\begin{lemma}[Exact conditional law of Operation~2 and maximal-placement coupling]\label{lem:coupling}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Assuming permutation invariance in law of $\theta$, if we forget hyperedge indices and internal slot order while keeping the labeled cavity set $C'$ and the induced disordered Hamiltonian, the joint law produced by Operation~2 on $G(N, m)$ is identically the conditional law of $G(N+p, m')$ given $\cE_0$.
+\item Write $P_{N+p, m'}^{L, u}(\Lambda \mid \cE_0) :=\allowbreak \E\bigl[X_0^{L, u}(G(N+p, m'); \Lambda) \mid \cE_0\bigr]$ for the expected root logarithm with perturbations acting on $C'$. Whenever $m' + \Delta_0 \le dN$ (ensuring $\Prob(\cE_0) > 0$),
+\begin{equation}\label{eq:E0-comp}
+  \Prob(\cE_0^c) \le \frac{p m'}{N+p} + \binom{pd}{2}\frac{p-1}{d(N+p) - 1} = \frac{p m'}{N+p} + \frac{pd(pd - 1)(p - 1)}{2(d(N+p) - 1)},
+\end{equation}
+and uniformly across all $L \ge 2$, $u$, and $\Lambda > 0$,
+\begin{equation}\label{eq:coupling-err}
+  \bigl|P_{N+p, m'}^{L, u}(\Lambda) - P_{N+p, m'}^{L, u}(\Lambda \mid \cE_0)\bigr| \le \Bigl(4 p d B + (\log 3)\,\frac{p d \Lambda}{m'}\Bigr)\,\Prob(\cE_0^c).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Under $\cE_0$, the $pd$ half-edges of $\{N+1, \dots, N+p\}$ sit in $pd$ distinct retained hyperedges, one in each. Since $(d(N+p) - m')/p = (dN - m)/p + pd \ge pd$ whenever $m' + \Delta_0 \le dN$, the event $\cE_0$ has positive probability. Relabel the other $E_{N, m}$ hyperedges, place the $pd(p-1)$ co-occupants of the new-vertex hyperedges into $C_{\mathrm{act}}$, and leave $C'$ fixed. That yields a uniform bijection $\{1, \dots, dN\} \to H_N$, independent of the labels and slot order of the new hyperedges. Since $\theta$ is permutation invariant in law, (i) follows. For~\eqref{eq:E0-comp}, take a union bound over the $pd$ new half-edges (each falls in $C'$ with probability $m'/(d(N+p))$) and the $\binom{pd}{2}$ pairs of new half-edges (each pair lands in one $p$-hyperedge with probability at most $(p-1)/(d(N+p) - 1)$).
+
+For~(ii), let $Q(\Pi) := (\Pi^{-1}(N+a, \ell'))_{1 \le a \le p,\, 1 \le \ell' \le d}$ record the slots occupied by the new half-edges. Independently of the disorder and of the perturbations on $C'$, couple an unconditional uniform bijection $\Pi$ with $\Pi_0 \sim \Law(\Pi \mid \cE_0)$ as follows. First draw $(Q, Q_0)$ from a maximal coupling so that $Q = Q_0$ on $\cE_0$ and $\Prob(Q \neq Q_0) = \Prob(\cE_0^c)$. Set $k := |\ImSet(Q_0) \setminus \ImSet(Q)| = |\ImSet(Q) \setminus \ImSet(Q_0)| \le pd$, so $|\ImSet(Q) \cup \ImSet(Q_0)| = pd + k \le 2pd$. Next draw a uniform injection $\phi$ from $\{1, \dots, d(N+p)\} \setminus (\ImSet(Q) \cup \ImSet(Q_0))$ (which has size $dN - k$) into $H_N$. Complete $\Pi$ by mapping the $k$ remaining half-edges of $H_N$ uniformly onto $\ImSet(Q_0) \setminus \ImSet(Q)$, and complete $\Pi_0$ by mapping them uniformly onto $\ImSet(Q) \setminus \ImSet(Q_0)$. Symmetry of $H_N$ guarantees that $\Pi$ and $\Pi_0$ have the claimed marginal laws.
+
+When $Q = Q_0$, we have $\Pi = \Pi_0$. When $Q \neq Q_0$, the two bijections match outside $\ImSet(Q) \cup \ImSet(Q_0)$, so they differ in at most $pd + k \le 2pd$ slots. At most $2pd$ physical hyperedges change (shifting $\log Z$ by at most $4pd B$), along with the cavity subset $K_{\mathrm{diff}} := C' \cap (\ImSet(Q) \cup \ImSet(Q_0))$. By definition of $\cE_0$, $\ImSet(Q_0) \cap C' = \emptyset$, so $K_{\mathrm{diff}} = C' \cap \ImSet(Q)$ has size at most $pd$. Notice that $K_{\mathrm{diff}}$ depends only on $(Q, Q_0)$ and is therefore independent of the perturbation slot counts $(M_k)_{k \in C'}$. By~\eqref{eq:pert-bounds}, $|\log\psi_{\iota, q'}(\tau) - \log\psi_{\iota, q'}(\tau')| \le \log 3$. Power-mean monotonicity then gives $|X_0^{L, u}(\Pi) - X_0^{L, u}(\Pi_0)| \le 4pd B + (\log 3)\sum_{k \in K_{\mathrm{diff}}} M_k$ on $\{Q \neq Q_0\}$. Taking expectations with $\E[M_k] = \Lambda / m'$ proves~\eqref{eq:coupling-err}.
+\end{proof}
+
+\begin{lemma}[Fixed-cavity reservoir increment]\label{lem:increment}
+Fix $L \ge 2$, $m' \ge p$ divisible by $p$, $m = m' + \Delta_0 \le dN$, and $\Lambda > 0$, and put $\Delta_{N, m'}^{L, u}(\Lambda) := p^{-1}(P_{N+p, m'}^{L, u}(\Lambda) - P_{N, m'}^{L, u}(\Lambda))$. On the cavity reservoir $G(N, m)$ with perturbations $\Psi_{C, \Lambda, u}$ acting on $C = \{1, \dots, m\}$, let $Y_{0, s}^{(p)}$ and $Y_{0, b}^{(d(p-1))}$ be the depth-$0$ insertion factors~\cite[Lemma~3.1]{OAI26} corresponding to
+\begin{align}
+  A_s^{(p)}(\sigma) &:= \prod_{a=1}^p \left[\sum_{\varepsilon_a \in [q]} \exp\!\left(h_a^{\mathrm{new}}(\varepsilon_a) + \sum_{\ell'=1}^d \theta_{a, \ell'}^{\mathrm{new}}\bigl(\tau_{e_{a, \ell', 1}}(\sigma), \dots, \tau_{e_{a, \ell', p-1}}(\sigma), \varepsilon_a\bigr)\right)\right], \label{eq:As} \\
+  A_b^{(d(p-1))}(\sigma) &:= \prod_{j=1}^{d(p-1)} \exp\!\left(\theta_j^{\mathrm{new}}\bigl(\tau_{\tilde{e}_{j, 1}}(\sigma), \dots, \tau_{\tilde{e}_{j, p}}(\sigma)\bigr)\right), \label{eq:Ab}
+\end{align}
+where all $\Delta_0$ indices $(e_{a, \ell', \ell})$ in~\eqref{eq:As} and $(\tilde{e}_{j, \ell})$ in~\eqref{eq:Ab} are drawn independently and uniformly with replacement from $C = \{1, \dots, m\}$, independently of the reservoir and fresh disorder. Then uniformly over all $L \ge 2$, $u$, and $\Lambda > 0$,
+\begin{equation}\label{eq:inc-id}
+  \Delta_{N, m'}^{L, u}(\Lambda) = \frac{1}{p}\,\E\log Y_{0, s}^{(p)} - \frac{1}{p}\,\E\log Y_{0, b}^{(d(p-1))} + R(N, m', \Lambda),
+\end{equation}
+where
+\begin{equation}\label{eq:inc-rem}
+  |R(N, m', \Lambda)| \le C_1(q, d, p, B, H)\left(\frac{m'}{N} + \frac{1}{N} + \frac{\Lambda}{m'} + \frac{1}{m'}\right),
+\end{equation}
+and $|\Delta_{N, m'}^{L, u}(\Lambda)| \le C_2(q, d, p, B, H)$ uniformly whenever $m' \le dN/2$ and $\Lambda \le m'$.
+\end{lemma}
+
+\begin{proof}
+Start from $G(N, m)$ with perturbations acting on $C'$. Operations~1 and~2, Lemma~\ref{lem:coupling}(i), and the power-mean insertion identity~\cite[Lemma~3.1]{OAI26} yield
+\[
+  P_{N, m'}^{L, u}(\Lambda) - P_{N, m}^{L, u; C'}(\Lambda) = \E\log Y_{0, b}^{\mathrm{wo}, C'}, \qquad
+  P_{N+p, m'}^{L, u}(\Lambda \mid \cE_0) - P_{N, m}^{L, u; C'}(\Lambda) = \E\log Y_{0, s}^{\mathrm{wo}, C'}.
+\]
+Take the difference to cancel $P_{N, m}^{L, u; C'}(\Lambda)$. By Lemma~\ref{lem:coupling}(ii), replacing $P_{N+p, m'}^{L, u}(\Lambda \mid \cE_0)$ by $P_{N+p, m'}^{L, u}(\Lambda)$ costs $O((1 + \Lambda/m')(m'/N + 1/N))$. Next extend the $\mathrm{Poisson}(c_\iota \Lambda)$ perturbations from $C'$ to $C$ by Poisson thinning, coupling the $\mathrm{Poisson}(c_\iota \Lambda m'/m)$ points inside $C'$ identically. In expectation, at most $2\Delta_0 \Lambda / m$ perturbation factors fail to match, which shifts each expected log insertion by at most $(4\log 2)\Delta_0 \Lambda / m$.
+
+By permutation symmetry of the $m$ cavity slots in $(G(N, m), \Psi_{C, \Lambda, u})$, the active block $C_{\mathrm{act}}$ has the law of $\Delta_0$ uniform draws without replacement from $C$. Replacing them by $\Delta_0$ i.i.d.\ uniform draws from $C$ incurs total variation distance at most $\binom{\Delta_0}{2}/m$. Both log insertions are bounded: $|\log Y_{0, s}| \le p(\log q + H + dB)$ and $|\log Y_{0, b}| \le d(p-1)B$. Thus the replacement adds $O(1/m)$. Adding the three errors proves~\eqref{eq:inc-id}--\eqref{eq:inc-rem}.
+\end{proof}
+
+\subsection{Dyadic Fixed-Cavity Telescoping Across All Residue Classes}\label{subsec:dyadic}
+
+For each admissible residue class $r_0 \in \{0, p_0, 2p_0, \dots, p - p_0\}$ modulo $p$, define $F^{(r_0)} := \liminf_{k \to \infty} F(r_0 + kp, 0) / (r_0 + kp)$.
+
+\begin{lemma}[Dyadic fixed-$m'$ low-increment selection]\label{lem:dyadic}
+For any admissible residue class $r_0$ and any $\varepsilon \in (0, 1/(10p))$, there are infinitely many integers $k_0 \ge 1$ such that, with $m'(k_0) := p\lfloor \varepsilon k_0 \rfloor$ and $\Lambda(k_0) := (k_0 p)^{3/4}$, some $k \in \{k_0, \dots, 2k_0 - 1\}$ satisfies for $N = r_0 + kp$,
+\begin{equation}\label{eq:dyadic-sel}
+  \int \Delta_{N, m'(k_0)}^{L, u}\bigl(\Lambda(k_0)\bigr)\,\Prob_{\mathrm{par}}(du) \le F^{(r_0)} + \Bigl(1 + \frac{2B}{p}\Bigr)\varepsilon + \frac{2\log 2}{(k_0 p)^{1/4}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $b_k := F(r_0 + kp, 0)$. We claim that $|b_{k+1} - b_k| \le C_0 := p(\log q + H) + 2Bpd$ for every $k \ge 1$. Indeed, adding $p$ isolated vertices of degree $0$ to $\CM(r_0 + kp, d; p)$ changes the expected log partition function by at most $p(\log q + H)$. Next, raise each of those $p$ degrees from $0$ to $d$ via the uniform half-edge deletion coupling in Lemma~\ref{lem:w1-stab}(i) (whose proof does not depend on Sections~\ref{sec:reservoir}--\ref{sec:lower}). This takes $d$ steps of $p$ half-edges each, shifting the expectation by at most $d(2p-1)B \le 2Bpd$.
+
+Choose an increasing sequence $n \to \infty$ with $b_n / (r_0 + np) \to F^{(r_0)}$, and set $k_0 := \lfloor n/2 \rfloor$. Since $2k_0 \in \{n - 1, n\}$, the step bound gives $b_{2k_0} = b_n + O(1) = (r_0 + 2k_0 p) F^{(r_0)} + o(k_0)$. By definition of $\liminf$, we also have $b_{k_0} \ge (r_0 + k_0 p) F^{(r_0)} - o(k_0)$. Subtracting yields $(b_{2k_0} - b_{k_0})/(k_0 p) \le F^{(r_0)} + o(1)$ along an unbounded sequence of $k_0$. Hence $(b_{2k_0} - b_{k_0})/(k_0 p) \le F^{(r_0)} + \varepsilon$ for infinitely many $k_0 \ge 1$. Fix such a $k_0$ and keep $m' = m'(k_0)$ and $\Lambda = \Lambda(k_0)$ constant over $k = k_0, \dots, 2k_0 - 1$. The sum $\sum_{k=k_0}^{2k_0 - 1} \Delta_{r_0 + kp, m'}^{L, u}(\Lambda)$ telescopes to $p^{-1}(P_{r_0 + 2k_0 p, m'}^{L, u}(\Lambda) - P_{r_0 + k_0 p, m'}^{L, u}(\Lambda))$. Compare the endpoints to $b_{2k_0}$ and $b_{k_0}$ by~\eqref{eq:del-shift} and~\eqref{eq:pert-shift}, average over $u$, and pick the minimizing $k \in \{k_0, \dots, 2k_0 - 1\}$ to obtain~\eqref{eq:dyadic-sel}.
+\end{proof}
+
+Notice that every triple $(N, m', \Lambda)$ supplied by Lemma~\ref{lem:dyadic} obeys, for all sufficiently large $k_0$, the macroscopic scaling relations
+\begin{equation}\label{eq:macro-ratios}
+  \frac{\varepsilon}{3} N \le m' < m \le \varepsilon N + \Delta_0, \qquad \frac{1}{2} N^{3/4} \le \Lambda \le N^{3/4}.
+\end{equation}
+
+\section{Auxiliary Tree Concentration on the Cavity Array and the Matching Lower Bound}\label{sec:lower}
+
+\subsection{Permutation Doob-Martingale Variance Bound on Configuration Models}\label{subsec:var-bound}
+
+For each perturbation type $\iota \in \N$ in $\cT_q$, define the perturbation score along one tilted path of $G(N, m)$ under $\Psi_{C, \Lambda, u}$ by
+\[
+  D_\iota := \sum_{q'=1}^{n_\iota} \frac{g_{0, \iota, q'} F_{0, \iota, q'}(\tau_{k_{\iota, q'}})}{\psi_{\iota, q'}(\tau_{k_{\iota, q'}})}, \qquad
+  e_{\iota, N}(u) := \frac{1}{c_\iota \Lambda}\,\E_u\bigl\langle |D_\iota - \E_u \langle D_\iota \rangle| \bigr\rangle.
+\]
+
+\begin{lemma}[Configuration-model variance bound and averaged score concentration]\label{lem:var-bound}
+Fix $q \ge 2$, $p \ge 2$, $d \ge 2$, $L \ge 2$, $\varepsilon \in (0, 1/(10p))$, and a type $\iota \in \N$. Let $(N, m, \Lambda)$ obey~\eqref{eq:macro-ratios} with $N$ sufficiently large. Holding $(u_{\iota'})_{\iota' \neq \iota}$ fixed, let $J_\iota \supset I_\iota$ be an open interval on whose closure $t_\iota + |u_\iota| < 1/2$, and set $G(u_\iota) := X_0^{L, u}(G(N, m); \Lambda) + 2 n_\iota u_\iota^2$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $G$ is convex on $J_\iota$, and uniformly for $u_\iota \in J_\iota$ and all other parameter coordinates,
+\begin{equation}\label{eq:var-bound}
+  \Var\bigl(G(u_\iota)\bigr) \le C_\iota(q, d, p, B, H, \varepsilon)\, N, \qquad \bigl|\E_u G'(u_\iota)\bigr| \le C\, c_\iota \Lambda.
+\end{equation}
+\item Consequently, along any sequence satisfying~\eqref{eq:macro-ratios} as $N \to \infty$,
+\begin{equation}\label{eq:score-conc}
+  \int e_{\iota, N}(u)\,\Prob_{\mathrm{par}}(du) \longrightarrow 0.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Differentiate the backward power-mean recursion using~\eqref{eq:pert-bounds} and $|F_0(\tau)| \le 1$, just as in~\cite[Lemma~6.1, eqs.~(6.6)--(6.10)]{OAI26}. That gives both the convexity of $G$ and the pathwise bound $\int_{I_\iota} \E_u \Var(D_\iota \mid \cF_0)\, du_\iota \le 4 c_\iota \Lambda(1 + |I_\iota|)/m_1$.
+
+To bound $\Var(G(u_\iota))$ by $O(N)$ on the dependent hyperedges of $\CM(N, d; p)$, group all quenched variables independent of $\pi \colon \{1, \dots, dN\} \to H_N$ into $\cW := ((\theta_j), (h_i), (n_{\iota'}, (k_{\iota', q'})))$. The law of total variance gives
+\begin{equation}\label{eq:total-var}
+  \Var\bigl(G(u_\iota)\bigr) = \E\bigl[\Var(G(u_\iota) \mid \cW)\bigr] + \Var\bigl(\E[G(u_\iota) \mid \cW]\bigr).
+\end{equation}
+For the first term, fix $\cW$. Let $M_k \ge 0$ count how many perturbation factors land on cavity slot $k \in \{1, \dots, m\}$. Set $w_{\mathrm{slot}}(t) := 0$ for $1 \le t \le dN - m$ and $w_{\mathrm{slot}}(t) := M_{t - (dN - m)}$ for $dN - m < t \le dN$. Expose $\pi$ one entry at a time along $\cG_t^{\mathrm{perm}} := \sigma(\cW, \pi(1), \dots, \pi(t))$ ($0 \le t \le dN$), and write $\Delta_t := \E[G(u_\iota) \mid \cG_t^{\mathrm{perm}}] - \E[G(u_\iota) \mid \cG_{t-1}^{\mathrm{perm}}]$. Given $\cG_{t-1}^{\mathrm{perm}}$, couple two draws $\pi$ and $\pi'$ with the same prefix on $\{1, \dots, t-1\}$ by setting $\pi' := \pi \circ (t\;\; t')$, where $t' \in \{t, \dots, dN\}$ is conditionally uniform given $(\cG_{t-1}^{\mathrm{perm}}, \pi)$. Swapping $t$ and $t'$ alters at most two physical hyperedges (changing $X_0^{L, u}$ by at most $4B$) and the hosts of at most the two cavity slots at $t$ and $t'$ (changing $X_0^{L, u}$ by at most $(\log 3)(w_{\mathrm{slot}}(t) + w_{\mathrm{slot}}(t'))$). The term $2 n_\iota u_\iota^2$ stays unchanged. Hence
+\[
+  |\Delta_t| \le 4B + (\log 3)\,w_{\mathrm{slot}}(t) + \frac{\log 3}{dN - t + 1} \sum_{t' = t}^{dN} w_{\mathrm{slot}}(t').
+\]
+Use $(a+b+c)^2 \le 3(a^2+b^2+c^2)$ and apply Cauchy--Schwarz to the tail average:
+\begin{align*}
+  \Var\bigl(G(u_\iota) \mid \cW\bigr) &= \sum_{t=1}^{dN} \E[\Delta_t^2 \mid \cW] \\
+  &\le 48 B^2 d N + 3(\log 3)^2 \sum_{k=1}^m M_k^2 + 3(\log 3)^2 \sum_{t=1}^{dN} \frac{1}{dN - t + 1} \sum_{t' = t}^{dN} w_{\mathrm{slot}}(t')^2.
+\end{align*}
+Reversing the order of summation in the double sum gives
+\[
+  \sum_{t=1}^{dN} \frac{1}{dN - t + 1} \sum_{t'=t}^{dN} w_{\mathrm{slot}}(t')^2
+  = \sum_{t'=1}^{dN} w_{\mathrm{slot}}(t')^2 \sum_{t=1}^{t'} \frac{1}{dN - t + 1}
+  \le \bigl(1 + \log(dN)\bigr) \sum_{k=1}^m M_k^2.
+\]
+The slot counts $M_k \sim \mathrm{Poisson}(\Lambda/m)$ are independent over $k = 1, \dots, m$. By~\eqref{eq:macro-ratios}, $\E[\sum_{k=1}^m M_k^2] = \Lambda + \Lambda^2/m \le N^{3/4} + 3\varepsilon^{-1} N^{1/2}$. Therefore $(2 + \log(dN))(\Lambda + \Lambda^2/m) = o(N)$ (Figure~\ref{fig:cavity-construction}(b)), which bounds $\E[\Var(G(u_\iota) \mid \cW)] \le C_0(d, B, \varepsilon) N$.
+
+For the second term of~\eqref{eq:total-var}, every coordinate of $\cW$ is independent. There are $E_{N, m} \le dN/p$ interactions $\theta_j$ (resampling one changes $\E[G \mid \cW]$ by at most $2B$), $N$ external fields $h_i$ (at most $2H$), and independent counts $n_{\iota'} \sim \mathrm{Poisson}(c_{\iota'} \Lambda)$ paired with i.i.d.\ uniform slots $k_{\iota', q'}$. Resampling one slot shifts $\E[G \mid \cW]$ by at most $\log 3$, while raising $n_{\iota'}$ by $1$ shifts it by at most $\log 2 + 2u_\iota^2 \le 2$. Conditioning on $(n_{\iota'})$, Efron--Stein bounds the conditional variance by $O(N + \sum_{\iota'} n_{\iota'})$. For the conditional mean as a function of the Poisson counts $(n_{\iota'})$, the Poisson Efron--Stein inequality~\cite[Lemma~6.1]{OAI26} bounds its variance by $O(\sum_{\iota'} \Var(n_{\iota'})) = O(\Lambda) = o(N)$. Combining both bounds gives $\Var(\E[G(u_\iota) \mid \cW]) \le C_1(d, p, B, H) N$, proving~\eqref{eq:var-bound}.
+
+Now apply the convex difference-quotient bound~\cite[eq.~(6.12)]{OAI26} with step $\rho := N^{-1/8}$ and divide by $c_\iota \Lambda$:
+\[
+  \frac{1}{|I_\iota|}\int_{I_\iota} \frac{1}{c_\iota \Lambda}\,\E_u\bigl|G'(u_\iota) - \E_u G'(u_\iota)\bigr|\, du_\iota
+  \le C_\iota\left(\frac{\sqrt{N}}{\rho c_\iota \Lambda} + \frac{\rho}{|I_\iota|}\right) = O\bigl(N^{-1/8}\bigr),
+\]
+since $\Lambda \ge \frac{1}{2} N^{3/4}$. Subtracting $4 n_\iota u_\iota$ changes the bound by $O(\Lambda^{-1/2}) = O(N^{-3/8})$. Pairing this with the pathwise estimate gives~\eqref{eq:score-conc}.
+\end{proof}
+
+\subsection{Spin-Labeled Cavity Multioverlap Decorrelation and the \texorpdfstring{$d$}{d}-Regular Lower Bound}\label{subsec:lower-reg}
+
+Throughout this subsection we work under the tilted tree-path law~\cite[eq.~(3.2)]{OAI26} of the depth-$L$ power-mean recursion on $G(N, m)$ with exponents $0 = m_0 < m_1 < \cdots < m_{L-1} < m_L = 1$ (where the terminal step $m_L = 1$ samples $\sigma \in [q]^N$ from the terminal Gibbs measure $\langle \cdot \rangle$ conditioned on the depth-$(L-1)$ prefix). To keep physical spin states distinct from the added replica labels (called ``colors'' in~\cite[Section~6.5]{OAI26}), we refer to elements $c \in [q]$ as \emph{spin values} and to added replicas in an extension tree as \emph{added replica labels} (matching~\cite{Pan26c} in the Poisson finite-alphabet setting).
+
+For any finite labeled tree topology $\Gamma$ with leaf set $\mathrm{Leaves}(\Gamma)$ and any leaf spin-value assignment $\bc \colon \mathrm{Leaves}(\Gamma) \to [q]$, define the \emph{spin-labeled cavity indicator vector} $A_{\Gamma, \bc} \in \{0, 1\}^m$ and \emph{spin-labeled cavity multioverlap} $R_{\Gamma, \bc}^{(C)} \in [0, 1]$ by
+\begin{equation}\label{eq:cavity-overlap}
+  A_{\Gamma, \bc, k} := \prod_{a \in \mathrm{Leaves}(\Gamma)} \ind_{\tau_k^a = c_a}, \qquad
+  R_{\Gamma, \bc}^{(C)} := \frac{1}{m}\sum_{k=1}^m A_{\Gamma, \bc, k}.
+\end{equation}
+All expectations and variances of $R_{\Gamma, \bc}^{(C)}$ below are taken under the full root-plus-path law (averaging over the physical reservoir, disorder, perturbation root, and tilted tree paths, as in~\cite[eq.~(7.4)]{OAI26}). Throughout this subsection, limits are taken in the strict order: for fixed $\varepsilon \in (0, 1/(10p))$ and $L \ge 2$, first send $j \to \infty$ along the selected sequence $(N_j, m_j, \Lambda_j, u_j)$ (at fixed perturbation type $\iota$ and fixed probing integer $j_{\mathrm{probe}}$, before sending $j_{\mathrm{probe}} \to \infty$), next send $L \to \infty$, then $\eta \downarrow 0$, and finally $\varepsilon \downarrow 0$.
+
+Fix $L \ge 2$, $\varepsilon \in (0, 1/(10p))$, and an admissible residue class $r_0 \pmod p$. Combining Lemma~\ref{lem:dyadic}, the uniform bound $|\Delta_{N, m'}^{L, u}(\Lambda)| \le C_2$ of Lemma~\ref{lem:increment}, and Lemma~\ref{lem:var-bound}(ii) via Markov's inequality on $\sum_{\iota \le j} \int e_{\iota, N}(u)\,\Prob_{\mathrm{par}}(du)$~\cite[Lemma~6.2]{OAI26} supplies a sequence $(N_j, m'_j, \Lambda_j)$ with $N_j \uparrow \infty$ satisfying~\eqref{eq:macro-ratios} and deterministic parameter vectors $u_j$ such that:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\Delta_{N_j, m'_j}^{L, u_j}(\Lambda_j) \le F^{(r_0)} + (2 + 2B/p)\varepsilon$;
+\item for every fixed type $\iota \in \cT_q$, $e_{\iota, N_j}(u_j) \to 0$ in $G(N_j, m_j)$ ($m_j = m'_j + \Delta_0$);
+\item in $G(N_j, m_j)$, the expectations of all finite products of spin-labeled cavity multioverlaps $R_{\Gamma, \bc}^{(C)}$ converge as $j \to \infty$.
+\end{enumerate}
+
+\begin{proposition}[Spin-labeled cavity multioverlap decorrelation and independent-message comparison]\label{prop:decorr}
+Fix $q \ge 2$, $p \ge 2$, $d \ge 2$, $L \ge 2$, and $\varepsilon \in (0, 1/(10p))$, and work along the selected sequence $(N_j, m_j, \Lambda_j, u_j)$ above. Let $\zeta_{L, j} \in \cM_L(\Delta_q)$ denote the deterministic $\Delta_q$-valued trial law obtained by recursively encoding the conditional laws of the terminal Gibbs marginal vector $\bx := (\langle \ind_{\tau_i = 1}\rangle, \dots, \langle \ind_{\tau_i = q}\rangle) \in \mathrm{int}\,\Delta_q$ at a uniformly random cavity slot $i \in \{1, \dots, m_j\}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For every fixed labeled topology $\Gamma$, every spin-value assignment $\bc \colon \mathrm{Leaves}(\Gamma) \to [q]$, and every $\eta > 0$,
+\begin{equation}\label{eq:decorr}
+  \lim_{L \to \infty} \limsup_{j \to \infty} A_{L, \eta}\,\Var\bigl(R_{\Gamma, \bc}^{(C)}\bigr) = 0,
+\end{equation}
+where $A_{L, \eta}$ is the $\eta$-regular branching-depth average~\cite[Section~7.1]{OAI26} and $\Var$ is taken under the full root-plus-path law.
+\item Setting $\bm^{(L)} := (1/L, \dots, (L-1)/L)$,
+\begin{equation}\label{eq:indep-comp}
+  \limsup_{L \to \infty} \limsup_{j \to \infty} \Bigl|\Delta_{N_j, m'_j}^{L, u_j}(\Lambda_j) - \cB_{L-1}^{(d)}\bigl(\zeta_{L, j}, \bm^{(L)}\bigr)\Bigr| \le C_1(q, d, p, B, H)\,\varepsilon.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify the four steps of the finite-depth tree calculus~\cite[Sections~6.4--8.3]{OAI26} directly on the $[q]$-valued cavity array $\tau = (\tau_i)_{i=1}^{m_j}$.
+
+\emph{Step~1 (Prescribed-tree identities).} Fix a labeled tree $T$, a leaf anchor $a^*$, and a bounded polynomial $f$ in the spin-labeled cavity multioverlaps of its old replicas. Fix also an integer $k \ge 0$ of ordered added replica labels with target spins $(c_1, \dots, c_k) \in [q]^k$, and an ancestry constraint $\cC$. Take a perturbation factor $A(t, u) := 1 + t \sum_{c=1}^q g_c \ind_{\tau_i = c} + u g_0 F_0(\tau_i)$ at an independent uniform cavity slot $i \in \{1, \dots, m_j\}$. Define the Palm discrepancy $\cH_N(t, u) := \cJ_{N, T}(t, u) - (\E f)\cJ_{N, \{a^*\}}(t, u)$ as in~\cite[eqs.~(6.14)--(6.15)]{OAI26}, where $\cJ_{N, T}(t, u) := \E[f (g_0^{a^*} F_0^{a^*} / A^{a^*}) W_T(A)]$ uses the updated tree density $W_T(A)$. Because the Palm shift modifies only the Poisson perturbation count $n_\iota$ and leaves the physical matching fixed, \cite[Lemmas~6.3--6.4]{OAI26} carry over along $(N_j)$ (sending $j \to \infty$ at fixed $\iota$ before $j_{\mathrm{probe}} \to \infty$), giving $[t^k]\cH_{N_j}(t, 0) \to 0$.
+
+For $k = 0$, put $g_1 = \cdots = g_q = 0$ and $g_0 = 1$; then $[t^0]\cH_{N_j}(t, 0) \to 0$ yields the empty-addition identity as on~\cite[p.~21]{OAI26}. For $k \ge 1$, give each added replica label $\ell \in \{1, \dots, k\}$ its own depth-sharing sign product $w_\ell \in \{-1, 1\}$, even if target spins repeat. Let $g_0$ carry the sign product for constraints incident to $a^*$, and difference sharing indicators for exact splits as in~\cite[eq.~(6.18)]{OAI26}. Set
+\[
+  g_c^{(\epsilon)} := \frac{1}{k}\sum_{\ell : c_\ell = c} \epsilon_\ell w_\ell \in \Q \cap [-1, 1] \qquad (\epsilon \in \{-1, 1\}^k,\; c \in [q]).
+\]
+Then $\sum_{c=1}^q g_c^{(\epsilon)}\,\ind_{\tau = c} = \frac{1}{k}\sum_{\ell=1}^k \epsilon_\ell w_\ell\,\ind_{\tau = c_\ell}$, and each tuple $(g_1^{(\epsilon)}, \dots, g_q^{(\epsilon)}, g_0)$ lies in $\cT_q$. Put $Q_N(g) := k![t^k]\cH_N(t, 0)$. The polarization sum $\frac{k^k}{2^k k!}\sum_{\epsilon \in \{-1, 1\}^k} (\prod_{\ell=1}^k \epsilon_\ell) Q_N(g^{(\epsilon)})$ isolates $\partial_{z_1}\cdots\partial_{z_k}\big|_{z=0}$ of $\cH_N$ for $A_z = 1 + \sum_{\ell=1}^k z_\ell w_\ell\,\ind_{\tau = c_\ell}$ by~\cite[Lemma~3.3]{OAI26}. Taking $F_0 \in \{1\} \cup \{\ind_{\cdot = c}\}$ gives the finite-alphabet analogue of~\cite[Theorem~6.5]{OAI26}:
+\begin{equation}\label{eq:tree-id}
+  \sum_{E \in \cE(T, a^*, \cC)} c_E\,\E\bigl[f\,R_{E, \bc_E}^{(C)}\bigr] - \E[f]\sum_{E \in \cE(\{a^*\}, a^*, \cC)} c_E\,\E\bigl[R_{E, \bc_E}^{(C)}\bigr] \longrightarrow 0 \qquad (j \to \infty).
+\end{equation}
+Here $\cE(T, a^*, \cC)$ and the canceled-anchor weights $c_E$ are those of~\cite[Lemma~3.3, Section~6.5, and eq.~(6.17)]{OAI26}. The overlap $R_{E, \bc_E}^{(C)}$ is evaluated on the $k$ added replica labels plus $a^*$ when $F_0 = \ind_{\cdot = c}$, and on the $k$ added labels alone when $F_0 = 1$.
+
+\emph{Step~2 (Spin-labeled decorrelation induction).} Endow $\R^{m_j}$ with the normalized inner product $x \cdot y := m_j^{-1}\sum_{i=1}^{m_j} x_i y_i$. For each depth $0 \le a \le L - 1$, let $\cG_a$ be the $\sigma$-algebra generated by the quenched root and the tilted prefix up to depth $a$ as in~\cite[Section~7]{OAI26} (enlarged in Step~3 below by an independent uniform cavity slot). For any fixed pair $(\Gamma, \bc)$, every entry of $A_{\Gamma, \bc}$ and its conditional expectation $\mu_{a, \Gamma, \bc} := \E[A_{\Gamma, \bc} \mid \cG_a]$ lies in $[0, 1] \subset [-1, 1]$. Take two disjoint copies $(\Gamma_I, \bc)$ and $(\Gamma_{II}, \bc)$ with matching spin values $\bc$ on corresponding leaves. Their inner product $A_{\Gamma_I, \bc} \cdot A_{\Gamma_{II}, \bc} = m_j^{-1}\sum_{i=1}^{m_j} \prod_{a \in \Gamma_I \cup \Gamma_{II}} \ind_{\tau_i^a = c_a}$ is again a spin-labeled cavity multioverlap. Note that the canceled-anchor rule~\cite[Section~6.5]{OAI26} never reuses the anchor or any earlier added label. In the delayed-branching induction~\cite[Proposition~7.4]{OAI26}, an old multioverlap $f$ and the target multioverlap $R_{\mathrm{target}}$ multiply as separate factors $f \cdot R_{\mathrm{target}}$ rather than combining two spins at the same replica slot. Thus the binary identity $\sigma_i^2 = 1$ never enters~\cite[Section~7]{OAI26}, and idempotence $(\ind_{\tau = c})^2 = \ind_{\tau = c}$ causes no issue. Start the singleton and one-leaf base cases with $F_0 = \ind_{\cdot = c}$ for each $c \in [q]$, and maximize over the finitely many choices $\bc \in [q]^{|\Gamma|}$ at each inductive size $|\Gamma|$. The contraction and three-copy bounds~\cite[Lemma~7.2]{OAI26}, averaged depth continuity~\cite[Lemma~7.3]{OAI26}, delayed-branching induction~\cite[Proposition~7.4]{OAI26}, and prefix concentration~\cite[Theorem~7.1]{OAI26} apply verbatim to $A_{\Gamma, \bc}$ and $R_{\Gamma, \bc}^{(C)}$, with no distinct-host assumption on $u_i$. This proves~\eqref{eq:decorr}.
+
+\emph{Step~3 (Encoding the $\Delta_q$-valued trial law).} We adapt~\cite[Lemma~8.1]{OAI26} to $[q]$. Append an independent uniform cavity slot $i \in \{1, \dots, m_j\}$ to the quenched root. For $0 \le a \le r - 1$, let $\cG_a$ be generated by this enlarged root and the tilted prefix up to depth $a$. Every physical Boltzmann weight and perturbation factor~\eqref{eq:pert-bounds} is strictly positive at finite $N_j$, so the terminal Gibbs marginal $\bx := (\langle \ind_{\tau_i = 1}\rangle, \dots, \langle \ind_{\tau_i = q}\rangle)$ lies in $\mathrm{int}\,\Delta_q$. Set $\eta_{r-1} := \Law(\bx \mid \cG_{r-1})$, $\eta_a := \Law(\eta_{a+1} \mid \cG_a)$ for $0 \le a < r-1$, and $\zeta_{L, j} := \Law(\eta_0) \in \cM_L(\Delta_q)$. Conditioning up any finite labeled tree $T$ with leaf spins $\bc \colon \mathrm{Leaves}(T) \to [q]$ shows that the single-label $\Delta_q$-trial spin process generated by $\zeta_{L, j}$ has expected indicator product equal to $\E[R_{T, \bc}^{(C)}]$, with distinct labels independent.
+
+\emph{Step~4 (Independent-message comparison).} Replace the $\Delta_0 = pd(p-1)$ independent uniform cavity slots in~\eqref{eq:As}--\eqref{eq:Ab} by $\Delta_0$ independent copies of the $\zeta_{L, j}$-trial process. Call the resulting insertions $\tilde{A}_s^{(p)}$ and $\tilde{A}_b^{(d(p-1))}$, with depth-$0$ power-mean factors $\tilde{Y}_{0, s}^{(p)}$ and $\tilde{Y}_{0, b}^{(d(p-1))}$. Since $\tilde{A}_s^{(p)}$ splits into $p$ single-site terms on disjoint independent label groups and independent disorder, each conditional power mean $T_a$ ($a = L-1, \dots, 0$) factorizes across the $p$ sites, so $\E\log \tilde{Y}_{0, s}^{(p)} = p\,\Phi_{\mathrm{site}}(d; L-1, \zeta_{L, j}, \bm^{(L)})$. In the same way, $\tilde{A}_b^{(d(p-1))}$ factorizes over $d(p-1)$ independent hyperedges, giving $\E\log \tilde{Y}_{0, b}^{(d(p-1))} = d(p-1)\,\Phi_{\mathrm{edge}}(L-1, \zeta_{L, j}, \bm^{(L)})$. Taking the difference and dividing by $p$ yields
+\[
+  \frac{1}{p}\,\E\log \tilde{Y}_{0, s}^{(p)} - \frac{1}{p}\,\E\log \tilde{Y}_{0, b}^{(d(p-1))} = \cB_{L-1}^{(d)}\bigl(\zeta_{L, j}, \bm^{(L)}\bigr).
+\]
+Put $C_{\max} := p(\log q + H + dB)$, $z := \cosh(C_{\max})$, and $c := \tanh(C_{\max}) < 1$. Both $A_s^{(p)}$ and $A_b^{(d(p-1))}$ (and their trial versions) stay inside $[e^{-C_{\max}}, e^{C_{\max}}]$, so each takes the form $A = z(1 + D)$ with $|D| \le c < 1$ a.s. Apply the logarithmic tree expansion~\cite[Lemma~3.2]{OAI26}. On $[q]^k$, the empirical cavity spin-pattern law given the sampled replicas is $\hat{\rho}(\bc) = R_{T, \bc}^{(C)}$, with mean $\bar{\rho}(\bc) = \E R_{T, \bc}^{(C)}$. The telescoping product bound~\cite[Lemma~8.2]{OAI26} gives $\|\hat{\rho}^{\otimes \Delta_0} - \bar{\rho}^{\otimes \Delta_0}\|_{\mathrm{TV}} \le \frac{\Delta_0}{2}\sum_{\bc \in [q]^k} |R_{T, \bc}^{(C)} - \E R_{T, \bc}^{(C)}|$. Split the $Q_k$-expectation into $\eta$-regular trees (handled by Cauchy--Schwarz) and non-$\eta$-regular trees (whose $Q_k$-mass is at most $C_k(\eta + L^{-1})$ by~\cite[Lemma~3.6]{OAI26}, where $\|\hat{\rho} - \bar{\rho}\|_{\mathrm{TV}} \le 1$). This yields the $[q]$-alphabet counterpart of~\cite[eq.~(8.5)]{OAI26}:
+\[
+  \E_{Q_k}\sum_{\bc \in [q]^k} \E\bigl|R_{T, \bc}^{(C)} - \E R_{T, \bc}^{(C)}\bigr|
+  \le C_k\left(\eta + L^{-1} + \sum_{\Gamma \in \mathfrak{G}_k} \sum_{\bc \in [q]^k} \bigl(A_{L, \eta}\,\Var(R_{\Gamma, \bc}^{(C)})\bigr)^{1/2}\right).
+\]
+By~\eqref{eq:decorr}, taking $j \to \infty$, then $L \to \infty$, and then $\eta \downarrow 0$ drives every fixed order-$k$ discrepancy to $0$. Cutting off the geometric series at order $K_0$ leaves a tail of at most $2\sum_{k > K_0} c^k / k$ uniformly in $j$ and $L$. Combining this estimate with Lemma~\ref{lem:increment} and~\eqref{eq:macro-ratios} gives~\eqref{eq:indep-comp}.
+\end{proof}
+
+\begin{theorem}[Bounded-law M\'ezard--Parisi lower bound on $\CM(N, d; p)$]\label{thm:lower-regular}
+For every $q \ge 2$, every integer $p \ge 2$, every integer $d \ge 2$, every bounded permutation-invariant interaction $\theta \colon [q]^p \to \R$, and every bounded external field $h \colon [q] \to \R$,
+\begin{equation}\label{eq:lower-reg}
+  \liminf_{\substack{N \to \infty \\ p \mid dN}} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, d; p)\bigr) \ge \inf_{r \ge 0} \Phi_r^{(d)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $I^{(d)} := \inf_{r \ge 0} \Phi_r^{(d)}$. Fix an admissible residue class $r_0 \pmod p$ and $\varepsilon \in (0, 1/(10p))$. Along the sequence from Proposition~\ref{prop:decorr}, $I^{(d)} \le \cB_{L-1}^{(d)}(\zeta_{L, j}, \bm^{(L)})$ and $\Delta_{N_j, m'_j}^{L, u_j}(\Lambda_j) \le F^{(r_0)} + (2 + 2B/p)\varepsilon$. Taking $\limsup_{j \to \infty}$ and then $\limsup_{L \to \infty}$ in~\eqref{eq:indep-comp} gives $I^{(d)} \le F^{(r_0)} + (2 + 2B/p + C_1)\varepsilon$. Sending $\varepsilon \downarrow 0$ shows $F^{(r_0)} \ge I^{(d)}$ for every admissible $r_0$, proving~\eqref{eq:lower-reg}.
+\end{proof}
+
+\section{General Prescribed Finite-Mean Degree Distributions and First-Moment Integrability}\label{sec:general-nu}
+
+\subsection{Wasserstein-1 Stability and Macro-Block Lower Bound}\label{subsec:w1-macro}
+
+\begin{lemma}[Wasserstein-1 stability of configuration-model pressure and trial functional]\label{lem:w1-stab}
+Fix $q \ge 2$, $p \ge 2$, and suppose $B(\theta) \le B$ and $|h|_\infty \le H$ almost surely.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For any two admissible degree sequences $\bd, \tilde{\bd} \in \Z_{\ge 0}^N$ ($p \mid \sum d_i$ and $p \mid \sum \tilde{d}_i$) with empirical laws $\hat{\nu}, \tilde{\nu}$ and Wasserstein-$1$ distance $W_1(\hat{\nu}, \tilde{\nu}) = \min_{\sigma \in S_N} N^{-1}\sum_{i=1}^N |d_i - \tilde{d}_{\sigma(i)}|$,
+\begin{equation}\label{eq:w1-cm}
+  \left|\frac{1}{N}\E\log Z_N\bigl(\CM(N, \bd; p)\bigr) - \frac{1}{N}\E\log Z_N\bigl(\CM(N, \tilde{\bd}; p)\bigr)\right| \le 2 B\, W_1(\hat{\nu}, \tilde{\nu}).
+\end{equation}
+\item For any two finite-mean probability distributions $\nu, \tilde{\nu}$ on $\Z_{\ge 0}$, uniformly over all $r \ge 0$, $\zeta \in \cM_{r+1}(\Delta_q)$, and $\bm$,
+\begin{equation}\label{eq:w1-mp}
+  \bigl|\cB_r^{(\nu)}(\zeta, \bm) - \cB_r^{(\tilde{\nu})}(\zeta, \bm)\bigr| \le 2 B\, W_1(\nu, \tilde{\nu}).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), relabel the vertices so that $\sum_{i=1}^N |d_i - \tilde{d}_i| = N W_1(\hat{\nu}, \tilde{\nu})$. Without loss of generality, suppose $D := \sum d_i \ge \sum \tilde{d}_i =: \tilde{D}$, so $D - \tilde{D} = k_0 p$ for an integer $k_0 \ge 0$. Choose an intermediate vector $\bd^*$ such that $\tilde{d}_i \le d_i^* \le d_i$ whenever $d_i > \tilde{d}_i$, $d_i^* = d_i$ otherwise, and $\sum d_i^* = \tilde{D}$. Then $\sum (d_i - d_i^*) = D - \tilde{D} = k_0 p$, while $\sum |d_i^* - \tilde{d}_i| = N W_1(\hat{\nu}, \tilde{\nu}) - (D - \tilde{D})$.
+
+Pass from $\bd$ to $\bd^*$ in $k_0$ steps, deleting $p$ half-edges at each step. In one step, let $H$ have $M$ half-edges ($p \mid M$), fix $A \subset H$ of size $p$, and put $H' := H \setminus A$. Draw a uniform ordered $p$-partition $\cP$ of $H$ (a uniform bijection $\{1, \dots, M\} \to H$ cut into $M/p$ ordered $p$-tuples). Suppose $r_A \in \{1, \dots, p\}$ hyperedges of $\cP$ meet $A$. Remove those $r_A$ hyperedges and gather their $(r_A - 1)p$ surviving half-edges into $U_0 \subseteq H'$. Form $\cP'$ on $H'$ by replacing the removed hyperedges with an independent uniform ordered $p$-partition of $U_0$ into $r_A - 1$ hyperedges. The law of $\cP$ is invariant under the symmetric group $S(H')$ fixing $A$ pointwise, and the map $\cP \mapsto \cP'$ commutes with $S(H')$, so the law of $\cP'$ is $S(H')$-invariant. Because $S(H')$ acts transitively on ordered $p$-partitions of $H'$, $\cP'$ is uniform on ordered $p$-partitions of $H'$, matching $\CM(N, \bd; p)$ without assuming permutation symmetry of $\theta$. Deleting at most $p$ hyperedges and adding at most $p-1$ changes $\log Z$ by at most $(2p-1)B$. Summing over $k_0 = (D - \tilde{D})/p$ steps yields
+\[
+  \bigl|\E\log Z_N(\CM(N, \bd; p)) - \E\log Z_N(\CM(N, \bd^*; p))\bigr| \le \frac{2p-1}{p} B(D - \tilde{D}) \le 2 B(D - \tilde{D}).
+\]
+The vectors $\bd^*$ and $\tilde{\bd}$ share the same total half-edge count $\tilde{D}$. Pair their half-edges identically on the $\sum_{i=1}^N \min(d_i^*, \tilde{d}_i)$ common half-edges and arbitrarily on the remaining $\frac{1}{2}\sum_{i=1}^N |d_i^* - \tilde{d}_i|$ half-edges. Running the same uniform bijection $\pi$ and shared disorder couples $\CM(N, \bd^*; p)$ and $\CM(N, \tilde{\bd}; p)$ so that at most $\frac{1}{2}\sum_{i=1}^N |d_i^* - \tilde{d}_i|$ hyperedges change. That shifts $\log Z$ by at most $B\sum_{i=1}^N |d_i^* - \tilde{d}_i| = B(N W_1(\hat{\nu}, \tilde{\nu}) - (D - \tilde{D}))$. Adding the two bounds gives~\eqref{eq:w1-cm}.
+
+For~(ii), take an optimal coupling of $D \sim \nu$ and $\tilde{D} \sim \tilde{\nu}$ with $\E|D - \tilde{D}| = W_1(\nu, \tilde{\nu})$. Using $|\Phi_{\mathrm{site}}(k) - \Phi_{\mathrm{site}}(k')| \le B|k - k'|$, $|\Phi_{\mathrm{edge}}| \le B$, and $|\bar{d}_\nu - \bar{d}_{\tilde{\nu}}| \le W_1(\nu, \tilde{\nu})$ gives $|\cB_r^{(\nu)} - \cB_r^{(\tilde{\nu})}| \le (1 + (p-1)/p) B W_1(\nu, \tilde{\nu}) \le 2 B W_1(\nu, \tilde{\nu})$.
+\end{proof}
+
+\begin{theorem}[General finite-mean degree-distribution lower bound]\label{thm:lower-general}
+For every $q \ge 2$, every integer $p \ge 2$, every probability distribution $\nu$ on $\Z_{\ge 0}$ with finite positive mean $\bar{d}$, every admissible sequence $(\bd^{(N)})$ satisfying $W_1(\hat{\nu}_N, \nu) \to 0$, and every bounded permutation-invariant interaction $\theta \colon [q]^p \to \R$ and bounded field $h \colon [q] \to \R$,
+\begin{equation}\label{eq:lower-gen}
+  \liminf_{N \to \infty} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, \bd^{(N)}; p)\bigr) \ge \inf_{r \ge 0} \Phi_r^{(\nu)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\nu$ is supported on $\{0, \dots, D_{\max}\}$ with rational weights $\nu(k) = a_k / Q$, where $a_k \in \Z_{\ge 0}$, $\sum_{k=0}^{D_{\max}} a_k = Q$, and $S_{\mathrm{deg}} := \sum_{k=0}^{D_{\max}} k a_k = Q\bar{d} \ge 1$. For $N = t \cdot p Q$ ($t \in \N$), let $\bd^{\mathrm{prop}, (N)}$ assign degree $k$ to $t p a_k$ vertices ($0 \le k \le D_{\max}$). Its total degree is $t p S_{\mathrm{deg}}$, which is divisible by $p$, and its empirical degree law is $\nu$.
+
+Repeat Sections~\ref{sec:reservoir}--\ref{sec:lower} with macro-block increment $N \mapsto N + pQ$. Each step inserts $p a_k$ vertices of degree $k$ ($0 \le k \le D_{\max}$), adding $a_{\mathrm{blk}} := p S_{\mathrm{deg}} = p Q \bar{d}$ half-edges. Choose active cavity block size $\Delta_0^{(\nu)} := p(p-1) S_{\mathrm{deg}}$, perturbation intensity $\Lambda(t_0) := (t_0 p Q)^{3/4}$, and dyadic reservoir size $m'(t_0) := p\lfloor \varepsilon t_0 S_{\mathrm{deg}} \rfloor$. Then $m'/N \asymp \varepsilon \bar{d}$ even if $\bar{d} < 1$, with constants depending on the fixed rational law $\nu$ before $\varepsilon \downarrow 0$. Operation~1 pairs the $\Delta_0^{(\nu)}$ active half-edges into $(p-1) S_{\mathrm{deg}}$ hyperedges to form $G(N, m')$. Operation~2 attaches the $pQ$ new vertices through $a_{\mathrm{blk}}$ hyperedges to form $(G(N+pQ, m') \mid \cE_0)$. Lemma~\ref{lem:coupling} holds with $a_{\mathrm{blk}} = p S_{\mathrm{deg}}$ in place of $pd$ and $(tpQ + pQ)\bar{d}$ in place of $d(N+p)$. Lemma~\ref{lem:dyadic} uses the step bound $|b_{t+1} - b_t| \le pQ(\log q + H) + 2B p S_{\mathrm{deg}}$ from Lemma~\ref{lem:w1-stab}(i). Dividing the increment by $pQ$ gives
+\[
+  \frac{1}{pQ}\left(\sum_{k=0}^{D_{\max}} p a_k\,\Phi_{\mathrm{site}}(k; L-1, \zeta_{L, j}, \bm^{(L)}) - (p-1) Q \bar{d}\,\Phi_{\mathrm{edge}}(L-1, \zeta_{L, j}, \bm^{(L)})\right) = \cB_{L-1}^{(\nu)}\bigl(\zeta_{L, j}, \bm^{(L)}\bigr).
+\]
+Hence $\liminf_{t \to \infty} (tpQ)^{-1}\E\log Z_{tpQ}(\CM(tpQ, \bd^{\mathrm{prop}, (tpQ)}; p)) \ge \inf_{r \ge 0} \Phi_r^{(\nu)}$. Now take any admissible $\bd^{(N)}$ with $W_1(\hat{\nu}_N, \nu) \to 0$, and write $N = tpQ + r_N$ with $0 \le r_N < pQ$. Adding $r_N$ vertices of degree $0$ to $\bd^{\mathrm{prop}, (tpQ)}$ moves $\E\log Z$ by $O(1)$ and $W_1$ by $O(1/N)$, so Lemma~\ref{lem:w1-stab}(i) transfers the lower bound to $\bd^{(N)}$.
+
+Now let $\nu$ be any finite-mean law on $\Z_{\ge 0}$. Fix $\eta > 0$ and pick a finitely supported rational law $\nu_\eta$ with $W_1(\nu, \nu_\eta) < \eta$. Build an admissible sequence $\bd_\eta^{(N)}$ obeying $W_1(\hat{\nu}_{\eta, N}, \nu_\eta) = O(1/N) \to 0$ by appending $r_N \in \{0, \dots, pQ - 1\}$ degree-$0$ vertices to $\bd^{\mathrm{prop}, (tpQ)}$ for $\nu_\eta$. By Lemma~\ref{lem:w1-stab}(i)--(ii) and $\limsup_N W_1(\hat{\nu}_N, \hat{\nu}_{\eta, N}) \le \eta$,
+\[
+  \liminf_{N \to \infty} \frac{1}{N}\E\log Z_N\bigl(\CM(N, \bd^{(N)}; p)\bigr) \ge \inf_{r \ge 0} \Phi_r^{(\nu_\eta)} - 2B\eta \ge \inf_{r \ge 0} \Phi_r^{(\nu)} - 4B\eta.
+\]
+Letting $\eta \downarrow 0$ proves~\eqref{eq:lower-gen}.
+\end{proof}
+
+\subsection{Removal of Boundedness and Asymmetry}\label{subsec:unbounded}
+
+\begin{corollary}[Configuration-model variational equality under first-moment integrability]\label{cor:cm-eq}
+Let $\nu$ be a probability distribution on $\Z_{\ge 0}$ with finite positive mean $\bar{d}$, and let $(\bd^{(N)})$ be admissible with $W_1(\hat{\nu}_N, \nu) \to 0$. For every interaction $(\theta, h)$ obeying~\eqref{eq:L1-cond} in either the Panchenko--Talagrand Ising class (even $p \ge 2$, or arbitrary $p \ge 2$ with $f_\ell \ge 0$ a.s.) or the arbitrary-arity antiferromagnetic $q$-Potts class ($q \ge 2, p \ge 2$),
+\begin{equation}\label{eq:cm-eq}
+  \lim_{N \to \infty} \frac{1}{N}\,\E\log Z_N\bigl(\CM(N, \bd^{(N)}; p)\bigr) = \inf_{r \ge 0} \Phi_r^{(\nu)}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:upper}(ii) already supplies the upper bound. For the lower bound, fix $s_0 := (1, \dots, 1) \in [q]^p$, set $c := \theta(s_0)$ (so $|c| \le B(\theta)$), and define $\hat{\theta}(s) := \theta(s) - c$. In either interaction class, the law of $\hat{\theta}$ is invariant under permutations of $(s_1, \dots, s_p)$. In the Ising class, $\hat{\theta}(s) = \log\frac{1 + b\prod_{\ell=1}^p f_\ell(s_\ell)}{1 + b\prod_{\ell=1}^p f_\ell(1)}$ cancels any asymmetric prefactor $a$ as in~\cite[Section~9, Lemma~9.1]{OAI26}; in the Potts class, $\theta$ is already symmetric. We also have $\E B(\hat{\theta}) \le 2\E B(\theta) < \infty$. Subtracting $c$ on every hyperedge shifts $N^{-1}\E\log Z_N$ by $-(\bar{d}_N / p)\E c$. It also shifts $\cB_r^{(\nu)}$ by $-\bar{d}\,\E c + \frac{\bar{d}(p-1)}{p}\E c = -(\bar{d}/p)\E c$ for every $r, \zeta, \bm$.
+
+Fix $K > 0$ and clamp $\hat{\theta}^{(K)}(s) := \max(-K, \min(K, \hat{\theta}(s)))$ and $h^{(K)}(a) := \max(-K, \min(K, h(a)))$. Clamping keeps permutation symmetry intact. By dominated convergence, $D_K := \E B(\hat{\theta} - \hat{\theta}^{(K)}) \to 0$ and $\delta_K := \E|h - h^{(K)}|_\infty \to 0$ as $K \to \infty$. Coupling the raw and clamped disorders shifts $N^{-1}\E\log\hat{Z}_N$ by at most $(\bar{d}_N / p) D_K + \delta_K$, and shifts $\hat{\cB}_r^{(\nu)}$ by at most $2\bar{d}\,D_K + \delta_K$ uniformly over $r, \zeta, \bm$. Now apply Theorem~\ref{thm:lower-general} to $(\hat{\theta}^{(K)}, h^{(K)})$, let $K \to \infty$, and add back $+(\bar{d}/p)\E c$. This gives $\liminf_{N \to \infty} N^{-1}\E\log Z_N \ge \inf_{r \ge 0} \Phi_r^{(\nu)}$, and combining with Theorem~\ref{thm:upper}(ii) proves~\eqref{eq:cm-eq}.
+\end{proof}
+
+\section{Contiguity Transfer to Uniform Simple Graphs and Hypergraphs}\label{sec:contiguity}
+
+Recall that $\cS_N$ denotes the event that $\CM(N, \bd^{(N)}; p)$ is simple (no repeated vertices inside any hyperedge and no duplicate hyperedge vertex sets), and conditioning $\CM(N, \bd^{(N)}; p)$ on $\cS_N$ yields the exact uniform law $\Gsim(N, \bd^{(N)}; p)$.
+
+\begin{lemma}[Sub-Gaussian concentration on configuration models and contiguity transfer]\label{lem:conc}
+Fix $q \ge 2$, $p \ge 2$, and suppose $B(\theta) \le B$ and $|h|_\infty \le B$ almost surely. Let $\bd^{(N)} \in \Z_{\ge 0}^N$ be an admissible degree sequence with average degree $\bar{d}_N = D_N / N$ and $M_N = D_N / p$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Setting $X_N := N^{-1}\log Z_N(\CM(N, \bd^{(N)}; p))$, for every $u > 0$,
+\begin{equation}\label{eq:subgauss}
+  \Prob\bigl(|X_N - \E X_N| \ge u\bigr) \le 2\exp\!\left(-\frac{N u^2}{(8 + 20 p \bar{d}_N) B^2}\right), \qquad
+  \Var(X_N) \le \frac{(4 + 10 p \bar{d}_N) B^2}{N}.
+\end{equation}
+\item Whenever $\liminf_{N \to \infty} \Prob(\cS_N) > c_0 > 0$, for all sufficiently large $N$ and every $u > 0$,
+\begin{equation}\label{eq:contig}
+\begin{aligned}
+  \bigl|\E[X_N \mid \cS_N] - \E[X_N]\bigr| &\le \sqrt{\frac{(4 + 10 p \bar{d}_N) B^2}{c_0 N}}, \\
+  \Prob\bigl(|X_N - \E X_N| \ge u \mid \cS_N\bigr) &\le \frac{2}{c_0}\exp\!\left(-\frac{N u^2}{(8 + 20 p \bar{d}_N) B^2}\right).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), form the Doob martingale $M_k := \E[\log Z_N \mid \cF_k]$ exposing three blocks in order: first $h_1, \dots, h_N$, then the ordered hyperedges $e_1, \dots, e_{M_N}$ of $\CM(N, \bd^{(N)}; p)$ one at a time, and last the interactions $\theta_{e_1}, \dots, \theta_{e_{M_N}}$. Changing a single $h_i$ or $\theta_{e_j}$ shifts $\log Z_N$ by at most $2B$. When exposing $e_j$ given $e_1, \dots, e_{j-1}$, compare two choices $e_j$ and $e'_j$. Couple their conditional uniform completions using a bijection on the unmatched half-edges that maps each slot of $e_j$ to the matching slot of $e'_j$, maps $e'_j \setminus e_j$ bijectively onto $e_j \setminus e'_j$, and fixes every half-edge outside $e_j \cup e'_j$. Keep the disorder identical on all untouched hyperedges. This changes at most $p + 1$ hyperedges ($e_j$ and up to $p$ later ones), so $\log Z_N$ moves by at most $2(p + 1) B \le 3pB$ since $p \ge 2$. Summing the squared differences gives
+\[
+  \sum_k \|\Delta M_k\|_\infty^2 \le N(2B)^2 + M_N(3pB)^2 + M_N(2B)^2 = \left(4 + 9p\bar{d}_N + \frac{4\bar{d}_N}{p}\right) B^2 N \le (4 + 10p\bar{d}_N) B^2 N,
+\]
+and Azuma--Hoeffding yields~\eqref{eq:subgauss}.
+
+For~(ii), $\liminf_{N \to \infty} \Prob(\cS_N) > c_0$ gives $\Prob(\cS_N) \ge c_0$ for all large $N$. By Cauchy--Schwarz, $|\E[X_N \mid \cS_N] - \E X_N| = \Prob(\cS_N)^{-1} |\E[(X_N - \E X_N)\ind_{\cS_N}]| \le (\Var(X_N)/\Prob(\cS_N))^{1/2}$. Also $\Prob(|X_N - \E X_N| \ge u \mid \cS_N) \le \Prob(\cS_N)^{-1}\Prob(|X_N - \E X_N| \ge u)$.
+\end{proof}
+
+\begin{proposition}[Simple-graph and simple-hypergraph transfer under general $L^1$ disorder]\label{prop:simple-transfer}
+Under the hypotheses of Corollary~\ref{cor:cm-eq}, assume that $\liminf_{N \to \infty} \Prob(\cS_N) > 0$. This holds in particular in each of the following regimes:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item fixed $d$-regular hypergraphs $\Gsim(N, d; p)$ for every $d \ge 2$ and every $p \ge 2$ (by~\cite[Theorem~1.1 and Corollary~1.5]{Jan09} for $p = 2$, where $\Prob(\cS_N) \to e^{-(d^2 - 1)/4} > 0$, and~\cite[Theorem~1.1 and Corollary~1.2]{BG16} for $p \ge 3$, where $d^2 = O(1) = o(N)$);
+\item general degree graphs $\Gsim(N, \bd^{(N)})$ ($p = 2$) whenever $\sup_N N^{-1}\sum_{i=1}^N (d_i^{(N)})^2 < \infty$ (by~\cite[Theorem~1.1]{Jan09}, with no maximum-degree restriction);
+\item general degree $p$-uniform hypergraphs $\Gsim(N, \bd^{(N)}; p)$ ($p \ge 3$) whenever both $\sup_N N^{-1}\allowbreak\sum_{i=1}^N (d_i^{(N)})^2 < \infty$ and $\max_i d_i^{(N)} = o(N^{1/3})$: if $\max_i d_i^{(N)} \le 1$, simplicity holds automatically ($\Prob(\cS_N) = 1$); otherwise, because each simple hypergraph corresponds to $(D_N/p)!\,p!^{D_N/p}\allowbreak\prod_{i=1}^N d_i^{(N)}!$ ordered bijections $\pi$, dividing the simple-hypergraph count $|\cH_p(\bd^{(N)})|$ of~\cite[Theorem~1.1]{BG16} by the configuration denominator $D_N! \big/\allowbreak ((D_N/p)!\,p!^{D_N/p}\allowbreak\prod_{i=1}^N d_i^{(N)}!)$ yields
+\[
+  \Prob(\cS_N) = \exp\!\left(-\frac{(p-1)\sum_{i=1}^N d_i^{(N)}(d_i^{(N)} - 1)}{2 D_N} + O\!\left(\frac{(\max_i d_i^{(N)})^3}{D_N}\right)\right),
+\]
+which remains bounded away from $0$ under these two hypotheses.
+\end{enumerate}
+Then $N^{-1}\log Z_N(\CM(N, \bd^{(N)}; p))$ and $N^{-1}\log Z_N(\Gsim(N, \bd^{(N)}; p))$ both converge in $L^1$, in expectation, and in probability to $\inf_{r \ge 0} \Phi_r^{(\nu)}$.
+\end{proposition}
+
+\begin{proof}
+Replace $(\theta, h)$ with the bounded regularization $(\theta_{\lambda, M}, h_M)$ from Lemma~\ref{lem:reg}. The disorders $(\theta_e)$ and $(h_i)$ are independent of the graph $G$. For any fixed hypergraph $G$ (simple or multi-) with degree sequence $\bd^{(N)}$, hence $M_N = D_N / p$ hyperedges and $N$ vertices,
+\[
+  \frac{1}{N}\Bigl|\log Z_N(G; \theta, h) - \log Z_N(G; \theta_{\lambda, M}, h_M)\Bigr|
+  \le \frac{1}{N}\sum_{e \in E(G)} B(\theta_e - \theta_{\lambda, M, e}) + \frac{1}{N}\sum_{i=1}^N |h_i - h_{M, i}|_\infty.
+\]
+Average over disorder and over $G \sim \Gsim(N, \bd^{(N)}; p)$ (or $G \sim \CM(N, \bd^{(N)}; p)$):
+\[
+  \frac{1}{N}\E\Bigl|\log Z_N(G; \theta, h) - \log Z_N(G; \theta_{\lambda, M}, h_M)\Bigr|
+  \le \frac{\bar{d}_N}{p}\,\E B(\theta - \theta_{\lambda, M}) + \E|h - h_M|_\infty.
+\]
+For fixed $(\lambda, M)$, Lemma~\ref{lem:conc}(i)--(ii) and Corollary~\ref{cor:cm-eq} show that $N^{-1}\log Z_N(G; \theta_{\lambda, M}, h_M)$ converges in $L^1$ and in probability to $\inf_{r \ge 0}\Phi_r^{(\nu)}(\theta_{\lambda, M}, h_M)$ in both ensembles. Send $N \to \infty$ first, and then let $\lambda \uparrow 1$ and $M \to \infty$ using Lemma~\ref{lem:reg}(ii). This yields $L^1$, expectation, and in-probability convergence to $\inf_{r \ge 0}\Phi_r^{(\nu)}(\theta, h)$ on both $\CM(N, \bd^{(N)}; p)$ and $\Gsim(N, \bd^{(N)}; p)$.
+\end{proof}
+
+Corollary~\ref{cor:cm-eq} and Proposition~\ref{prop:simple-transfer} immediately prove~\eqref{eq:thm1-mp} of Theorem~\ref{thm:regular-ising}, Theorem~\ref{thm:regular-potts}, and Theorem~\ref{thm:general-nu}.
+
+\section{Zero-Temperature Extremal Combinatorics}\label{sec:zero-temp}
+
+\begin{lemma}[Zero-temperature variational squeeze and Shannon-entropy monotonicity]\label{lem:zero-temp}
+Let $G = ([N], E)$ be any finite hypergraph and let $H_G \colon [q]^N \to \R$ be any function with maximum $E^*(G) := \max_{\sigma \in [q]^N} H_G(\sigma)$. For $\beta > 0$, define $f_G(\beta) := (\beta N)^{-1}\log\sum_{\sigma \in [q]^N} e^{\beta H_G(\sigma)}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $N^{-1} E^*(G) \le f_G(\beta) \le N^{-1} E^*(G) + (\log q)/\beta$ for every $\beta > 0$;
+\item $\beta \mapsto f_G(\beta)$ is non-increasing on $(0, \infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from $e^{\beta E^*(G)} \le \sum_{\sigma \in [q]^N} e^{\beta H_G(\sigma)} \le q^N e^{\beta E^*(G)}$. For~(ii), write $\mu_\beta(\sigma) := e^{\beta H_G(\sigma)} / Z_G(\beta)$ for the Gibbs measure at inverse temperature $\beta > 0$. Differentiating gives $f'_G(\beta) = (\beta^2 N)^{-1}(\beta \langle H_G \rangle_{\mu_\beta} - \log Z_G(\beta)) = -H(\mu_\beta)/(\beta^2 N) \le 0$, where $H(\mu_\beta) = -\sum_\sigma \mu_\beta(\sigma)\log\mu_\beta(\sigma) \ge 0$ is the Shannon entropy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zero-temp}]
+Fix $d \ge 3$ and $p \ge 2$.
+
+We start with parts~(i)--(ii): Max-$q$-Cut, Max-Cut, and Max-Bisection. On any simple $p$-uniform $d$-regular hypergraph $G = ([N], E)$ with $|E| = dN/p$, the number of non-monochromatic hyperedges for a coloring $\sigma \in [q]^N$ is $H_G(\sigma) = \frac{dN}{p} - \sum_{e \in E} \ind_{\sigma_{e(1)} = \cdots = \sigma_{e(p)}}$. Take the antiferromagnetic $q$-Potts interaction $\theta(s) = -\beta\,\ind_{s_1 = \cdots = s_p}$ with $h \equiv 0$. Then $f_G(\beta) = \frac{d}{p} + (\beta N)^{-1}\log Z_N^{(\mathrm{AF})}(G, \beta)$. By Theorem~\ref{thm:regular-potts} and Proposition~\ref{prop:simple-transfer}, for each fixed $\beta > 0$, $f_{\Gsim(N, d; p)}(\beta)$ converges in $L^1$ and in probability to $\varphi(\beta) := \frac{d}{p} + \beta^{-1}\inf_{r \ge 0} \Phi_{r, q}^{(d, p, \mathrm{AF})}(\beta)$. By Lemma~\ref{lem:zero-temp}(ii), $\varphi$ is non-increasing on $(0, \infty)$, so $\lim_{\beta \to \infty} \varphi(\beta) = \inf_{\beta > 0} \varphi(\beta)$. By Lemma~\ref{lem:zero-temp}(i), every $\beta > 0$ satisfies
+\[
+  \limsup_{\substack{N \to \infty \\ p \mid dN}} \E\left|\frac{1}{N}\,\mathrm{Max}\,q\text{-}\mathrm{Cut}\bigl(\Gsim(N, d; p)\bigr) - \varphi(\beta)\right| \le \frac{\log q}{\beta}.
+\]
+Sending $\beta \to \infty$ proves $L^1$ and in-probability convergence to $\inf_{\beta > 0, r \ge 0}(d/p + \beta^{-1}\Phi_{r, q}^{(d, p, \mathrm{AF})}(\beta))$. That gives~\eqref{eq:maxqcut}, and setting $q = p = 2$ gives the Max-Cut equality in~\eqref{eq:maxcut}. For Max-Bisection on even $N > d$, \cite[Theorem~1.1]{AL26} proves $\E\MaxCut(\Gsim(N, d)) - \E\MaxBis(\Gsim(N, d)) = o(N)$. Since $\MaxBis(G) \le \MaxCut(G)$ always holds, $N^{-1}(\MaxCut - \MaxBis) \to 0$ in $L^1$ and in probability, completing~\eqref{eq:maxcut}.
+
+Next we establish the maximum independent set ratio $\alpha^*(d, p)$ (part~(iii)). On any simple $p$-uniform $d$-regular hypergraph $G = ([N], E)$, identify $\sigma \in \{0, 1\}^N$ with $s \in \{-1, 1\}^N$ via $\sigma_i = (1 + s_i)/2$, and introduce the penalized independent-set Hamiltonian
+\[
+  H_{\mathrm{IS}}(\sigma) := \sum_{i=1}^N \sigma_i - 2\sum_{e \in E} \prod_{i \in e} \sigma_i.
+\]
+We check that $\max_{\sigma \in \{0, 1\}^N} H_{\mathrm{IS}}(\sigma) = \alpha(G)$. If $\sigma$ is an independent set, then $\prod_{i \in e} \sigma_i = 0$ for every $e \in E$, so $H_{\mathrm{IS}}(\sigma) = \sum_{i=1}^N \sigma_i$ and thus $\max_\sigma H_{\mathrm{IS}}(\sigma) \ge \alpha(G)$. Conversely, suppose $\sigma \in \{0, 1\}^N$ has $\sigma_i = 1$ on all $p$ vertices of some hyperedge $e \in E$. Flipping one vertex $v \in e$ to $\sigma_v = 0$ lowers $\sum_{i=1}^N \sigma_i$ by $1$ and lowers $\sum_{e' \in E} \prod_{i \in e'} \sigma_i$ by at least $1$, so $H_{\mathrm{IS}}(\sigma)$ grows by at least $1$. Repeating until no hyperedge stays full yields an independent set $\sigma'$ with $H_{\mathrm{IS}}(\sigma) \le H_{\mathrm{IS}}(\sigma') \le \alpha(G)$. Hence $\max_\sigma H_{\mathrm{IS}}(\sigma) = \alpha(G)$.
+
+For every $\beta > 0$, we write
+\[
+  e^{\beta H_{\mathrm{IS}}(\sigma)} = \prod_{i=1}^N e^{\beta (1 + s_i)/2} \prod_{e \in E} \left(1 - (1 - e^{-2\beta})\prod_{i \in e} \frac{1 + s_i}{2}\right).
+\]
+This lies in the Panchenko--Talagrand Ising class~\eqref{eq:pt-factor}--\eqref{eq:pt-moments} with $a = 1$, $b = -(1 - e^{-2\beta}) \in (-1, 0)$ (so $\E[(-b)^n] = (1 - e^{-2\beta})^n > 0$ for every $n \ge 1$), and $f(s) = \frac{1+s}{2} \in \{0, 1\} \ge 0$ a.s. Thus Theorem~\ref{thm:regular-ising} applies to every integer $p \ge 2$. By Theorem~\ref{thm:regular-ising} and Proposition~\ref{prop:simple-transfer}, for fixed $\beta > 0$ we have $f_{\Gsim(N, d; p)}(\beta) = (\beta N)^{-1}\log Z_N(\beta) \to \beta^{-1}\inf_{r \ge 0} \Phi_r^{(d, p, \mathrm{IS})}(\beta)$ in $L^1$ and in probability. Applying Lemma~\ref{lem:zero-temp} and sending $\beta \to \infty$ gives~\eqref{eq:mis} in $L^1$ and in probability.
+
+Now compare~\eqref{eq:mis} with the tightness question of~\cite[pp.~2--5 and Theorem~3]{LO18} at $p = 2$. The relaxed hard-core model in~\cite{LO18} has fugacity $\lambda > 1$ and edge penalty $A > 0$. Setting $a_2 = 1$, $b_2 = -(1 - e^{-A})/4$, $f_2(s) = 1 + s$, and $h(s) = \frac{\log \lambda}{2}(1 + s)$ gives the upper bound $\alpha^*(d) \le (\log \lambda)^{-1}\inf_{r \ge 0} \Phi_r^{(d, 2)}(\lambda, A)$ for all $\lambda > 1$ and $A > 0$, since independent sets pay no edge penalty. In~\cite[Theorem~3]{LO18}, the functional is written in terms of real cavity fields (interior occupancies $x_1 = (1 + \tanh h_{\mathrm{cav}})/2 \in (0, 1)$ and $r \ge 1$). At fixed finite $A$ and $\lambda$, replacing each leaf occupancy $x \in [0, 1]$ by $\delta + (1 - 2\delta)x \in (0, 1)$ keeps the edge factor at least $e^{-A}$ and the site factor in $[1, 1 + \lambda]$. Bounded convergence through the finite power-mean recursion preserves the infimum as $\delta \downarrow 0$ (and $r = 0$ embeds at $r = 1$ by Section~\ref{subsec:rpc-reg}). Our diagonal slice $\lambda = e^\beta$, $A = 2\beta$ is therefore a special case of~\cite[Theorem~3]{LO18}. Because~\eqref{eq:mis} already equals $\alpha^*(d)$, we obtain $\alpha^*(d) = \inf_{\lambda > 1,\, A > 0,\, r \ge 0} (\log \lambda)^{-1}\Phi_r^{(d, 2)}(\lambda, A)$.
+
+What if we send $A \to \infty$ first, still taking the infimum over $\lambda = e^\beta > 1$ and interior finite-depth trials? Rescaling every interior leaf occupancy $x \in (0, 1)$ by $\sqrt{1 - e^{-A}}$ leaves $1 - (1 - e^{-A}) x_1 x_2$ unchanged and can only decrease the site factor. Conversely, for any fixed interior hard trial with $\sup x \le c < 1$, the edge factor stays at least $1 - c^2 > 0$, so bounded convergence as $A \to \infty$ still upper-bounds $\alpha^*(d)$. Thus the hard-core ($A = \infty$) full-RSB infimum over $\lambda > 1$ also equals $\alpha^*(d)$. For large $d \ge d_0$, \eqref{eq:mis} matches the 1RSB independence ratio of Ding, Sly, and Sun~\cite{DSS16}.
+
+Turn next to the spin-glass ground-state energy (part~(iv)). For any symmetric coupling $J$ with $\E|J| < \infty$ and even $p \ge 2$, we have $e^{\beta J s_1 \cdots s_p} = \cosh(\beta J)(1 + \tanh(\beta J) s_1 \cdots s_p)$. Here $b = \tanh(\beta J)$ is symmetric with $|b| < 1$ a.s., so $\E[(-b)^n] \ge 0$ for all $n \ge 1$ and~\eqref{eq:L1-cond}--\eqref{eq:pt-moments} hold. Applying Theorem~\ref{thm:regular-ising} at each $\beta > 0$ together with Lemma~\ref{lem:zero-temp} and sending $\beta \to \infty$ yields~\eqref{eq:ground-state} in $L^1$ and in probability.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:regular-ising}--\ref{thm:general-nu} determine the limiting quenched pressure and zero-temperature variational formulas on fixed-degree random regular graphs, uniform hypergraphs, and general finite-mean configuration models. Three open problems stand out.
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.1 (Uniqueness and RSB depth of fixed-$d$ optimizers).}\par\nopagebreak\noindent
+For the zero-field Rademacher Ising spin glass on $\Gsim(N, d)$ ($d \ge 3$) and for the independence ratio $\alpha^*(d)$ at small fixed degrees ($3 \le d < d_0$), is the minimizing hierarchy law in~\eqref{eq:thm1-concetti} or~\eqref{eq:mis} unique? Moreover, does small $d$ (such as $d = 3$) strictly require infinite replica symmetry breaking ($r \to \infty$), rather than a finite-step 1RSB optimizer as at large $d \ge d_0$~\cite{DSS16}?
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.2 (Algorithmic thresholds versus exact fixed-$d$ variational limits).}\par\nopagebreak\noindent
+Theorem~\ref{thm:zero-temp} gives the limiting Max-Cut density, Max-Bisection density, and independence ratio $\alpha^*(d)$ for all $d \ge 3$, whereas overlap-gap properties obstruct polynomial-time local and message-passing algorithms on sparse random graphs. How large is the gap between the algorithmic threshold on $\Gsim(N, d)$ and the variational infima~\eqref{eq:maxcut} and~\eqref{eq:mis} at small fixed degrees?
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 8.3 (Non-positive and multi-species diluted interactions on regular graphs).}\par\nopagebreak\noindent
+The cavity-reservoir lower bound in Theorems~\ref{thm:lower-regular} and~\ref{thm:lower-general} does not need factorization or positivity of $\theta$. The upper bound in Theorem~\ref{thm:upper}, by contrast, uses either the Panchenko--Talagrand moment sign~\eqref{eq:pt-moments} or antiferromagnetic Potts convexity~\eqref{eq:potts-exp}. Does the M\'ezard--Parisi formula still hold for non-convex or multi-species sparse models on $\Gsim(N, d; p)$, such as odd-$p$ Rademacher $p$-spin glasses or fixed-degree random $k$-SAT?
+
+\appendix
+\section{Proof of~\texorpdfstring{\eqref{eq:thm1-concetti}}{(1.13)}: Exact Equality with Concetti's Full-RSB BSDE Functional}\label{app:concetti}
+
+We now specialize to the zero-field Rademacher Ising spin glass on $\Gsim(N, d)$ ($p = 2$, $h \equiv 0$, $J_e \in \{-1, 1\}$ i.i.d.\ uniform, $\beta > 0$, fixed connectivity $d \ge 3$). In Concetti's formulation~\cite[eqs.~(1.9)--(1.12)]{Con25} (with connectivity $c = d$ and $2d$ independent cavity magnetizations $m_1, \dots, m_{2d} \in [-1, 1]$), the two-vertex and $d$-edge functions are
+\begin{align*}
+  \psi_J^{(v)}(m_1, \dots, m_{2d}) &:= \log\!\left(\sum_{\tau \in \{-1, 1\}^2} \sum_{\sigma \in \{-1, 1\}^{2d}} \exp\!\left(\beta\sum_{i=1}^d J_i(\tau_1 \sigma_i + \tau_2 \sigma_{i+d})\right) \prod_{i=1}^{2d}(1 + m_i \sigma_i)\right), \\
+  \psi_J^{(e)}(m_1, \dots, m_{2d}) &:= \log\!\left(\sum_{\sigma \in \{-1, 1\}^{2d}} \exp\!\left(\beta\sum_{i=1}^d J_i \sigma_i \sigma_{i+d}\right) \prod_{i=1}^{2d}(1 + m_i \sigma_i)\right).
+\end{align*}
+Here $\psi_J^{(v)}$ inserts \emph{two} vertices $\tau_1, \tau_2$ and $\psi_J^{(e)}$ inserts $d$ edges. At $\beta = 0$, this gives $\psi_J^{(v)} - \psi_J^{(e)} = 2\log 2$, whereas the per-spin pressure is $F(0) = \log 2$ (and $F \ge \log 2 > 0$ for all $\beta > 0$ by Jensen's inequality). Thus the printed formulas~\cite[eqs.~(1.12), (1.22), (1.25), (1.26)]{Con25} drop the factor $\frac{1}{2}$, so the unscaled conjecture~\cite[eq.~(1.26)]{Con25} equals $2F$ rather than $F$. Restoring the one-vertex minus $(d/2)$-edge normalization of~\cite[eq.~(4)]{Con18} (noting that~\cite[eq.~(5)]{Con18} writes the vertex term with $\cosh$ instead of the full spin sum, differing by $\log 2$), the per-spin normalized full-RSB BSDE functional matching~\cite[eqs.~(1.19), (1.22)]{Con25} is
+\[
+  \cP^{\mathrm{norm}}(m, \mu) := \frac{1}{2}\,\E_J\Bigl[\Phi\bigl(\psi_J^{(v)} \circ m^{\times 2d}, \mu, 0\bigr) - \Phi\bigl(\psi_J^{(e)} \circ m^{\times 2d}, \mu, 0\bigr)\Bigr].
+\]
+For each bounded $\Psi \in \cB_{2d}$ and $\mu \in \mathrm{Pr}([0, 1])$, $\Phi(\Psi, \mu, 0) = \E[\Phi(\Psi, \mu, 0, \omega)]$ is the time-$0$ expectation of the unique bounded BSDE solution $(\Phi(\Psi, \mu, t, \omega), r(\Psi, \mu, t, \omega))$ of~\cite[eq.~(1.29), Theorems~1.4--1.5]{Con25}, driven by $2d$ independent Brownian motions $\omega = (\omega_1, \dots, \omega_{2d})$ with $\omega_i(0) \sim \mathcal{N}(0, 1)$.
+
+\begin{proposition}[Exact Concetti per-spin normalized full-RSB variational equality]\label{prop:concetti}
+For every fixed integer $d \ge 3$ and every $\beta > 0$, the quenched limiting pressure $F := \lim_{N \to \infty} N^{-1}\allowbreak\E\log Z_N(\Gsim(N, d))$ obeys~\eqref{eq:thm1-concetti}.
+\end{proposition}
+
+\begin{proof}
+We prove $\inf_{m \in \cB_1([-1, 1]),\, \mu \in \mathrm{Pr}([0, 1])} \cP^{\mathrm{norm}}(m, \mu) = \inf_{r \ge 0} \Phi_r^{(d)}$ directly from~\cite[eqs.~(1.18)--(1.22) and Theorems~1.4, 1.5, 1.6(1), 1.6(3)]{Con25}. Fix $J = (J_1, \dots, J_d) \in \{-1, 1\}^d$ and $(m_1, \dots, m_{2d}) \in [-1, 1]^{2d}$. Factoring the spin sums over $\tau_1, \tau_2$ and over the $d$ pairs $(\sigma_i, \sigma_{i+d})$ gives
+\begin{align*}
+  \psi_J^{(v)}(m_1, \dots, m_{2d}) &= 2d\log 2 + \log\!\left(\sum_{\tau_1 = \pm 1} \prod_{i=1}^d \sum_{\sigma_i = \pm 1} e^{\beta J_i \tau_1 \sigma_i}\frac{1 + m_i \sigma_i}{2}\right) \\
+  &\qquad\quad + \log\!\left(\sum_{\tau_2 = \pm 1} \prod_{i=1}^d \sum_{\sigma_{i+d} = \pm 1} e^{\beta J_i \tau_2 \sigma_{i+d}}\frac{1 + m_{i+d} \sigma_{i+d}}{2}\right), \\
+  \psi_J^{(e)}(m_1, \dots, m_{2d}) &= 2d\log 2 + \sum_{i=1}^d \log\!\left(\sum_{\sigma_i, \sigma_{i+d} = \pm 1} e^{\beta J_i \sigma_i \sigma_{i+d}}\frac{1 + m_i \sigma_i}{2}\frac{1 + m_{i+d}\sigma_{i+d}}{2}\right).
+\end{align*}
+Both functions are uniformly bounded on $[-1, 1]^{2d}$ and thus lie in $\cB_{2d}$ upon composition with $m^{\times 2d}$.
+
+Fix an integer $K \ge 1$, a partition $0 = t_0 < t_1 < \cdots < t_K = 1$, and a step-function measure $\mu \in \mathrm{Pr}([0, 1])$ whose cumulative distribution function $\mu([0, t])$ equals a strictly increasing constant $x_i \in (0, 1)$ on $[t_{i-1}, t_i)$ for $1 \le i \le K$ ($0 < x_1 < \cdots < x_K < 1$), with an atom of mass $1 - x_K$ at $t = 1$. Given $\Psi \in \cB_{2d}$, let $(Y_t, r_t) := (\Phi(\Psi, \mu, t, \omega), r(\Psi, \mu, t, \omega))$ denote the unique bounded solution to the BSDE $dY_t = r_t \cdot d\omega(t) - \frac{1}{2}\mu([0, t])\|r_t\|_2^2\,dt$ with terminal condition $Y_1 = \Psi(\omega)$~\cite[Theorems~1.4--1.5]{Con25}. On each subinterval $[t_{i-1}, t_i)$, $\mu([0, t])$ equals the constant $x_i$, so It\^o's formula gives $d(e^{x_i Y_t}) = x_i e^{x_i Y_t} r_t \cdot d\omega(t)$. Since $Y_t$ is uniformly bounded (by $\|\Psi\|_\infty$, via~\cite[eqs.~(1.18)--(1.20) and Theorem~1.6(1)]{Con25}), $e^{x_i Y_t}$ is a bounded continuous martingale on $[t_{i-1}, t_i]$. It follows that
+\[
+  Y_{t_{i-1}} = \frac{1}{x_i}\log \E\bigl[e^{x_i Y_{t_i}} \mid \cF_{t_{i-1}}^{\otimes 2d}\bigr] \qquad (i = K, \dots, 1), \qquad \Phi(\Psi, \mu, 0) = \E[Y_0].
+\]
+
+Now let $m \in \cB_1([-1, 1])$ be arbitrary. Along a single Brownian coordinate $\omega_1$, define recursively $\eta_{K-1} := \Law(m(\omega_1) \mid \cF_{t_{K-1}})$, $\eta_{i-1} := \Law(\eta_i \mid \cF_{t_{i-1}})$ ($K - 1 \ge i \ge 1$), and $\zeta := \Law(\eta_0) \in \cM_{K+1}([-1, 1])$, and write $\tilde{\zeta} \in \cM_{K+1}(\Delta_2)$ for its pushforward under $u \mapsto (\frac{1+u}{2}, \frac{1-u}{2})$. Because the $2d$ Brownian coordinates are independent, the two vertex summands in $\psi_J^{(v)}$ act on the disjoint blocks $(\omega_1, \dots, \omega_d)$ and $(\omega_{d+1}, \dots, \omega_{2d})$, while the $d$ edge summands in $\psi_J^{(e)}$ act on the $d$ disjoint pairs $(\omega_i, \omega_{i+d})$. Backward conditioning along $t_K, \dots, t_0$ therefore splits additively across disjoint coordinate groups for every fixed $J$. Averaging over $J$ and canceling $2d\log 2$ gives
+\[
+  \cP^{\mathrm{norm}}(m, \mu) = \frac{1}{2}\Bigl(2\Phi_{\mathrm{site}}(d; K, \tilde{\zeta}, \mathbf{x}) - d\Phi_{\mathrm{edge}}(K, \tilde{\zeta}, \mathbf{x})\Bigr) = \cB_K^{(d)}(\tilde{\zeta}, \mathbf{x}) \ge \Phi_K^{(d)} \ge \inf_{r \ge 0} \Phi_r^{(d)}.
+\]
+
+For the reverse inequality, fix $K \ge 1$, weights $0 < x_1 < \cdots < x_K < 1$, and a trial $\tilde{\zeta} \in \cM_{K+1}(\Delta_2)$ coded by $\varphi_0 \colon [0, 1]^{K+1} \to \Delta_2$ as in Section~\ref{subsec:rpc-reg}. Write $u_0 := 2\varphi_{0, 1} - 1 \colon [0, 1]^{K+1} \to [-1, 1]$ for its magnetization map. Pick a step measure $\mu$ as above and define
+\[
+  m(\omega_1) := u_0\!\left(\Phi_{\mathcal{N}}\bigl(\omega_1(0)\bigr),\; \Phi_{\mathcal{N}}\!\left(\frac{\omega_1(t_1) - \omega_1(0)}{\sqrt{t_1}}\right), \dots, \Phi_{\mathcal{N}}\!\left(\frac{\omega_1(1) - \omega_1(t_{K-1})}{\sqrt{1 - t_{K-1}}}\right)\right) \in \cB_1([-1, 1]),
+\]
+where $\Phi_{\mathcal{N}}$ denotes the standard normal cumulative distribution function. The $K + 1$ inputs are i.i.d.\ $\mathrm{Unif}[0, 1]$ variables adapted to $\cF_{t_0}, \cF_{t_1}, \dots, \cF_{t_K}$. The same backward It\^o step gives $\cP^{\mathrm{norm}}(m, \mu) = \cB_K^{(d)}(\tilde{\zeta}, \mathbf{x})$. Hence $\inf_{m, \mu} \cP^{\mathrm{norm}}(m, \mu) \le \inf_{K \ge 1} \Phi_K^{(d)} = \inf_{r \ge 0} \Phi_r^{(d)}$.
+
+Now let $(m, \mu) \in \cB_1([-1, 1]) \times \mathrm{Pr}([0, 1])$ be arbitrary and put $G(t) := \mu([0, t])$. For each integer $n \ge 1$, set $G_n(t) := (1 + \lfloor n G(t)\rfloor)/(n + 2)$ for $0 \le t < 1$ and $G_n(1) := 1$. Each $G_n$ is a right-continuous, nondecreasing step distribution function with positive atoms at $0$ and $1$. After merging equal adjacent steps, its interior levels lie strictly in $(0, 1)$ and strictly increase. Uniformly over $t \in [0, 1]$, we have $\|\mu_n - \mu\|_\infty := \sup_{t \in [0, 1]} |G_n(t) - G(t)| \le 2/(n + 2) \to 0$, even when $\mu$ has atoms at arbitrary points. Thus $\mu_n \to \mu$ in the supremum-CDF metric of~\cite[eq.~(2.22) and Proposition~6.1]{Con25}. For fixed $m$ and each of the $2^d$ choices of $J$, \cite[Theorem~1.6(3)]{Con25} yields $\cP^{\mathrm{norm}}(m, \mu) = \lim_{n \to \infty} \cP^{\mathrm{norm}}(m, \mu_n) \ge \inf_{r \ge 0} \Phi_r^{(d)}$. Taking the infimum over $(m, \mu)$ proves $\inf_{m, \mu} \cP^{\mathrm{norm}}(m, \mu) = \inf_{r \ge 0} \Phi_r^{(d)}$. Together with~\eqref{eq:thm1-mp}, this completes the proof of~\eqref{eq:thm1-concetti}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\medskip
+{\footnotesize
+\begin{thebibliography}{22}
+\raggedright
+
+\bibitem{AL26}
+P.~M.~Aronow and P.~Lopatto,
+\emph{Maximum cut and maximum bisection in random regular graphs},
+preprint (2026), arXiv:2609.19057v1,
+\mbox{\url{https://arxiv.org/abs/2609.19057}}
+
+\bibitem{BGT13}
+M.~Bayati, D.~Gamarnik, and P.~Tetali,
+\emph{Combinatorial approach to the interpolation method and scaling limits in sparse random graphs},
+Ann.\ Probab.\ \textbf{41} (2013), 4080--4115, arXiv:0912.2444v3,
+\mbox{\url{https://arxiv.org/abs/0912.2444}}
+
+\bibitem{BG16}
+V.~Blinovsky and C.~Greenhill,
+\emph{Asymptotic enumeration of sparse uniform hypergraphs with given degrees},
+Eur.\ J.\ Combin.\ \textbf{51} (2016), 287--296, arXiv:1306.2012v3,
+\mbox{\url{https://arxiv.org/abs/1306.2012}}
+
+\bibitem{COP19}
+A.~Coja-Oghlan and W.~Perkins,
+\emph{Spin systems on Bethe lattices},
+Commun.\ Math.\ Phys.\ \textbf{372} (2019), 441--523, arXiv:1808.03440v1,
+\mbox{\url{https://arxiv.org/abs/1808.03440}}
+
+\bibitem{Con18}
+F.~Concetti,
+\emph{The full replica symmetry breaking in the Ising spin glass on random regular graph},
+J.\ Stat.\ Phys.\ \textbf{173} (2018), 1459--1483, arXiv:1712.00367v4,
+\mbox{\url{https://arxiv.org/abs/1712.00367}}
+
+\bibitem{Con25}
+F.~Concetti,
+\emph{Properties of the full replica symmetry breaking free energy functional of the Ising spin glass on random regular graph},
+preprint (2025), arXiv:2508.17049v1,
+\mbox{\url{https://arxiv.org/abs/2508.17049}}
+
+\bibitem{CDGS13}
+P.~Contucci, S.~Dommers, C.~Giardin\`a, and S.~Starr,
+\emph{Antiferromagnetic Potts model on the Erd\H{o}s--R\'enyi random graph},
+Commun.\ Math.\ Phys.\ \textbf{323} (2013), 517--554, arXiv:1106.4714v4,
+\mbox{\url{https://arxiv.org/abs/1106.4714}}
+
+\bibitem{DMS17}
+A.~Dembo, A.~Montanari, and S.~Sen,
+\emph{Extremal cuts of sparse random graphs},
+Ann.\ Probab.\ \textbf{45} (2017), 1190--1217, arXiv:1503.03923v2,
+\mbox{\url{https://arxiv.org/abs/1503.03923}}
+
+\bibitem{DSS16}
+J.~Ding, A.~Sly, and N.~Sun,
+\emph{Maximum independent sets on random regular graphs},
+Acta Math.\ \textbf{217} (2016), 263--340, arXiv:1310.4787v1,
+\mbox{\url{https://arxiv.org/abs/1310.4787}}
+
+\bibitem{FL03}
+S.~Franz and M.~Leone,
+\emph{Replica bounds for optimization problems and diluted spin systems},
+J.\ Stat.\ Phys.\ \textbf{111} (2003), 535--564, arXiv:cond-mat/0208280v1,
+\mbox{\url{https://arxiv.org/abs/cond-mat/0208280}}
+
+\bibitem{FLT03}
+S.~Franz, M.~Leone, and F.~L.~Toninelli,
+\emph{Replica bounds for diluted non-Poissonian spin systems},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{36} (2003), 10967--10985, arXiv:cond-mat/0307367v2,
+\mbox{\url{https://arxiv.org/abs/cond-mat/0307367}}
+
+\bibitem{Jan09}
+S.~Janson,
+\emph{The probability that a random multigraph is simple},
+Combin.\ Probab.\ Comput.\ \textbf{18} (2009), 205--225, arXiv:math/0609802v1,
+\mbox{\url{https://arxiv.org/abs/math/0609802}}
+
+\bibitem{LO18}
+M.~Lelarge and M.~Oulamara,
+\emph{Replica bounds by combinatorial interpolation for diluted spin systems},
+J.\ Stat.\ Phys.\ \textbf{173} (2018), 917--940, arXiv:1708.02457v2,
+\mbox{\url{https://arxiv.org/abs/1708.02457}}
+
+\bibitem{MM09}
+M.~M\'ezard and A.~Montanari,
+\emph{Information, Physics, and Computation},
+Oxford Graduate Texts, Oxford University Press, Oxford, 2009.
+
+\bibitem{MP01}
+M.~M\'ezard and G.~Parisi,
+\emph{The Bethe lattice spin glass revisited},
+Eur.\ Phys.\ J.\ B \textbf{20} (2001), 217--233, arXiv:cond-mat/0009418v1,
+\mbox{\url{https://arxiv.org/abs/cond-mat/0009418}}
+
+\bibitem{OAI26}
+OpenAI,
+\emph{The M\'ezard--Parisi formula for diluted spin glasses},
+preprint (September 23, 2026),
+\mbox{\url{https://github.com/openai/math}}
+
+\bibitem{Pan26a}
+D.~Panchenko,
+\emph{The M\'ezard--Parisi formula},
+preprint (2026), arXiv:2610.39545v1,
+\mbox{\url{https://arxiv.org/abs/2610.39545}}
+
+\bibitem{Pan26b}
+D.~Panchenko,
+\emph{Ghirlanda--Guerra identities and cavity equations for diluted spin glass models},
+preprint (2026), arXiv:2610.39542v1,
+\mbox{\url{https://arxiv.org/abs/2610.39542}}
+
+\bibitem{Pan26c}
+D.~Panchenko,
+\emph{The M\'ezard--Parisi formula for diluted Potts models},
+preprint (2026), arXiv:2611.20345v1,
+\mbox{\url{https://arxiv.org/abs/2611.20345}}
+
+\bibitem{PT04}
+D.~Panchenko and M.~Talagrand,
+\emph{Bounds for diluted mean-fields spin glass models},
+Probab.\ Theory Relat.\ Fields \textbf{130} (2004), 319--336, arXiv:math/0405357v1,
+\mbox{\url{https://arxiv.org/abs/math/0405357}}
+
+\bibitem{Sal16}
+J.~Salez,
+\emph{The interpolation method for random graphs with prescribed degrees},
+Combin.\ Probab.\ Comput.\ \textbf{25} (2016), 436--447, arXiv:1404.6647v1,
+\mbox{\url{https://arxiv.org/abs/1404.6647}}
+
+\bibitem{Tal11}
+M.~Talagrand,
+\emph{Mean Field Models for Spin Glasses. Volume~I: Basic Examples},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, Vol.~54, Springer, Berlin, 2011.
+
+\end{thebibliography}}
+
+\end{document}

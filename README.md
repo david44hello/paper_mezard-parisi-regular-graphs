@@ -1,7 +1,9 @@
 # Mézard–Parisi's (2001) Spin-Glass Formula Holds and Gives Exact Max-Cut on Random Regular Graphs
 
 **Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** `v1.08` (December 15, 2026; first version: December 14, 2026)
+**Version:** `v1.08` (December 15, 2026; first version: December 14, 2026)  
+**Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25230913  
+**Hexagon:** https://hexagonmath.org/2612.02323
 
 ## Abstract
 

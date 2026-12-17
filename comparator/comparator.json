@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RegularMezardParisi",
+  "definition_names": [],
+  "theorem_names": [
+    "RegularMezardParisi.lem_2_1_structure_preserving_regularization",
+    "RegularMezardParisi.lem_2_2_single_step_pairing_and_lipschitz",
+    "RegularMezardParisi.lem_2_3_replica_convexity_and_tv_bound",
+    "RegularMezardParisi.thm_2_4_brw_stopping_and_upper_bound",
+    "RegularMezardParisi.lem_3_1_cavity_operation2_and_maximal_coupling",
+    "RegularMezardParisi.lem_3_1_concrete_cavity_conditioning",
+    "RegularMezardParisi.lem_3_2_and_3_3_increment_and_dyadic_selection",
+    "RegularMezardParisi.lem_4_1_permutation_doob_martingale_variance",
+    "RegularMezardParisi.lem_4_1_concrete_permutation_variance",
+    "RegularMezardParisi.prop_4_2_finite_alphabet_polarization_and_comparison",
+    "RegularMezardParisi.lem_5_1_and_thm_5_2_w1_stability_and_rational_approx",
+    "RegularMezardParisi.lem_6_1_subgaussian_concentration_and_contiguity",
+    "RegularMezardParisi.lem_7_1_zero_temp_and_penalized_is_identity",
+    "RegularMezardParisi.prop_A1_concetti_factorization_and_sup_cdf_approx",
+    "RegularMezardParisi.prop_A1_concetti_bsde_equality"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,82 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import RegularMezardParisi
+
+#check @RegularMezardParisi.lem_2_1_structure_preserving_regularization
+#print axioms RegularMezardParisi.lem_2_1_structure_preserving_regularization
+
+#check @RegularMezardParisi.lem_2_2_single_step_pairing_and_lipschitz
+#print axioms RegularMezardParisi.lem_2_2_single_step_pairing_and_lipschitz
+
+#check @RegularMezardParisi.lem_2_3_replica_convexity_and_tv_bound
+#print axioms RegularMezardParisi.lem_2_3_replica_convexity_and_tv_bound
+
+#check @RegularMezardParisi.thm_2_4_brw_stopping_and_upper_bound
+#print axioms RegularMezardParisi.thm_2_4_brw_stopping_and_upper_bound
+
+#check @RegularMezardParisi.lem_3_1_cavity_operation2_and_maximal_coupling
+#print axioms RegularMezardParisi.lem_3_1_cavity_operation2_and_maximal_coupling
+
+#check @RegularMezardParisi.lem_3_1_concrete_cavity_conditioning
+#print axioms RegularMezardParisi.lem_3_1_concrete_cavity_conditioning
+
+#check @RegularMezardParisi.lem_3_2_and_3_3_increment_and_dyadic_selection
+#print axioms RegularMezardParisi.lem_3_2_and_3_3_increment_and_dyadic_selection
+
+#check @RegularMezardParisi.lem_4_1_permutation_doob_martingale_variance
+#print axioms RegularMezardParisi.lem_4_1_permutation_doob_martingale_variance
+
+#check @RegularMezardParisi.lem_4_1_concrete_permutation_variance
+#print axioms RegularMezardParisi.lem_4_1_concrete_permutation_variance
+
+#check @RegularMezardParisi.prop_4_2_finite_alphabet_polarization_and_comparison
+#print axioms RegularMezardParisi.prop_4_2_finite_alphabet_polarization_and_comparison
+
+#check @RegularMezardParisi.lem_5_1_and_thm_5_2_w1_stability_and_rational_approx
+#print axioms RegularMezardParisi.lem_5_1_and_thm_5_2_w1_stability_and_rational_approx
+
+#check @RegularMezardParisi.lem_6_1_subgaussian_concentration_and_contiguity
+#print axioms RegularMezardParisi.lem_6_1_subgaussian_concentration_and_contiguity
+
+#check @RegularMezardParisi.lem_7_1_zero_temp_and_penalized_is_identity
+#print axioms RegularMezardParisi.lem_7_1_zero_temp_and_penalized_is_identity
+
+#check @RegularMezardParisi.prop_A1_concetti_factorization_and_sup_cdf_approx
+#print axioms RegularMezardParisi.prop_A1_concetti_factorization_and_sup_cdf_approx
+
+#check @RegularMezardParisi.prop_A1_concetti_bsde_equality
+#print axioms RegularMezardParisi.prop_A1_concetti_bsde_equality
+
+#check @RegularMezardParisi.nv_all_interfaces
+#print axioms RegularMezardParisi.nv_all_interfaces
+
+#check @RegularMezardParisi.prop_6_2_simple_hypergraph_transfer
+#print axioms RegularMezardParisi.prop_6_2_simple_hypergraph_transfer
+
+#check @RegularMezardParisi.thm_1_2_zero_temperature_reduction
+#print axioms RegularMezardParisi.thm_1_2_zero_temperature_reduction
+
+#check @RegularMezardParisi.config_switch
+#print axioms RegularMezardParisi.config_switch
+
+#check @RegularMezardParisi.config_variance
+#print axioms RegularMezardParisi.config_variance
+
+#check @RegularMezardParisi.config_simple_deviation
+#print axioms RegularMezardParisi.config_simple_deviation
+
+#check @RegularMezardParisi.lem_5_1_concrete_cm_equal_deg_coupling
+#print axioms RegularMezardParisi.lem_5_1_concrete_cm_equal_deg_coupling
+
+#check @RegularMezardParisi.lem_5_1_concrete_cm_p_deletion_step
+#print axioms RegularMezardParisi.lem_5_1_concrete_cm_p_deletion_step
+
+#check @RegularMezardParisi.permutation_mgf
+#print axioms RegularMezardParisi.permutation_mgf
+
+#check @RegularMezardParisi.config_concentration
+#print axioms RegularMezardParisi.config_concentration
+
+#check @RegularMezardParisi.ground_state_limit
+#print axioms RegularMezardParisi.ground_state_limit
